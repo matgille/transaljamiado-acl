@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this repository, its data or its models, please cite the paper below."
+title: "transaljamiado-acl: code, data and results of 'Automatic Transliteration of Aljamiado (Spanish Ajami) Historical Documents'"
+type: software
+license: MIT
+authors:
+  - family-names: "Gille Levenson"
+    given-names: "Matthias"
+    affiliation: "ENS de Lyon, CIHAM-UMR 5648"
+  - family-names: "Brisville-Fertin"
+    given-names: "Olivier"
+    affiliation: "ENS de Lyon, CIHAM-UMR 5648"
+  - family-names: "Clérice"
+    given-names: "Thibault"
+    affiliation: "Inria"
+repository-code: "https://github.com/matgille/transaljamiado-acl"
+# TODO(authors): add `doi:` once the repository is archived.
+preferred-citation:
+  type: conference-paper
+  title: "Automatic Transliteration of Aljamiado (Spanish Ajami) Historical Documents"
+  authors:
+    - family-names: "Gille Levenson"
+      given-names: "Matthias"
+      affiliation: "ENS de Lyon, CIHAM-UMR 5648"
+    - family-names: "Brisville-Fertin"
+      given-names: "Olivier"
+      affiliation: "ENS de Lyon, CIHAM-UMR 5648"
+    - family-names: "Clérice"
+      given-names: "Thibault"
+      affiliation: "Inria"
+  year: 2026
+  # TODO(authors): venue (conference name, volume, pages, DOI) once the proceedings are published.

@@ -1,0 +1,53 @@
+model	purged	diacritics	cer	wer	ser	missed	extra
+Rulebase	False	False	0.0893	0.8230	0.5366	3308	82
+ByT5 base	False	False	0.1211	0.5025	0.2521	955	638
+ByT5 augmented	False	False	0.0657	0.3894	0.1912	857	351
+ByT5 dual input: Arabic + rulebase	False	False	0.0556	0.3885	0.1966	923	319
+ByT5 original data, dual input	False	False	0.1334	0.4975	0.2434	994	544
+mT5 augmented	False	False	0.1631	0.4971	0.2398	852	663
+mT5 dual input: Arabic + rulebase	False	False	0.1354	0.5240	0.2814	1297	481
+mT5 original data	False	False	0.2013	0.5608	0.2771	842	909
+mT5 original data, dual input	False	False	0.2224	0.6086	0.3291	1137	942
+RNN	False	False	0.0623	0.3840	0.1865	787	391
+RNN (avg last 5)	False	False	0.0612	0.3831	0.1857	781	392
+RNN dual: Arabic + rulebase	False	False	0.0523	0.3599	0.1709	750	330
+RNN original data	False	False	0.1229	0.5099	0.2431	951	585
+RNN original data (avg last 5)	False	False	0.1229	0.5079	0.2409	919	603
+RNN original data, dual input	False	False	0.2414	0.5608	0.3612	1579	703
+Claude Opus 5.5	False	False	0.0543	0.2024	0.0478	101	201
+Mistral Large 3	False	False	0.3896	0.8650	0.4217	1602	1062
+Qwen4 35B-A3B (local)	False	False	0.5163	0.8698	0.4794	2014	1015
+Rulebase	False	True	0.0974	0.8293	0.5369	3309	83
+ByT5 base	False	True	0.1443	0.5179	0.2515	953	636
+ByT5 augmented	False	True	0.0715	0.3946	0.1912	857	351
+ByT5 dual input: Arabic + rulebase	False	True	0.0586	0.3934	0.1972	925	321
+ByT5 original data, dual input	False	True	0.1364	0.5050	0.2447	998	548
+mT5 augmented	False	True	0.1738	0.5039	0.2404	854	665
+mT5 dual input: Arabic + rulebase	False	True	0.1377	0.5289	0.2836	1304	488
+mT5 original data	False	True	0.2248	0.5859	0.2787	847	914
+mT5 original data, dual input	False	True	0.2389	0.6323	0.3281	1134	939
+RNN	False	True	0.0652	0.3889	0.1887	794	398
+RNN (avg last 5)	False	True	0.0642	0.3879	0.1879	788	399
+RNN dual: Arabic + rulebase	False	True	0.0546	0.3649	0.1713	751	331
+RNN original data	False	True	0.1463	0.5148	0.2485	968	602
+RNN original data (avg last 5)	False	True	0.1464	0.5118	0.2431	926	610
+RNN original data, dual input	False	True	0.2526	0.5621	0.3640	1588	712
+Claude Opus 5.5	False	True	0.0677	0.2367	0.0456	94	194
+Mistral Large 3	False	True	0.4254	0.8836	0.4334	1639	1099
+Qwen4 35B-A3B (local)	False	True	0.5465	0.8901	0.4915	2052	1053
+Rulebase	True	False	0.0984	0.8280	0.5381	3313	87
+ByT5 base	True	False	0.1275	0.5025	0.2468	986	573
+ByT5 augmented	True	False	0.0745	0.4149	0.1988	914	342
+RNN	True	False	0.0757	0.4127	0.1940	837	389
+RNN (avg last 5)	True	False	0.0740	0.4124	0.1939	831	394
+RNN dual: Arabic + rulebase	True	False	0.0633	0.3893	0.1812	818	327
+RNN original data	True	False	0.1316	0.5149	0.2518	1024	567
+RNN original data (avg last 5)	True	False	0.1313	0.5141	0.2483	984	585
+Rulebase	True	True	0.1063	0.8343	0.5385	3314	88
+ByT5 base	True	True	0.1506	0.5174	0.2471	987	574
+ByT5 augmented	True	True	0.0805	0.4201	0.1997	917	345
+RNN	True	True	0.0784	0.4174	0.1963	844	396
+RNN (avg last 5)	True	True	0.0766	0.4169	0.1961	838	401
+RNN dual: Arabic + rulebase	True	True	0.0652	0.3939	0.1815	819	328
+RNN original data	True	True	0.1548	0.5197	0.2559	1037	580
+RNN original data (avg last 5)	True	True	0.1545	0.5179	0.2502	990	591

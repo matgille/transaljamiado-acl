@@ -1,0 +1,52 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core:
+    name: core (standard library only), Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (no dependencies)
+        run: python -m pip install -e .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Data checksums
+        run: make check-data
+      - name: The tables of the paper are recomputed from the shipped hypotheses
+        run: |
+          make check-tables
+          make tables
+          git diff --exit-code results/tables
+
+  ml:
+    name: ml (torch, CPU), Python 3.12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install with the ml extra (CPU torch)
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[ml]"
+      - name: Tests including the byte RNN (shapes, loss, beam search)
+        run: python -m unittest discover -s tests -v
+      - name: Smoke-train the byte RNN on 64 lines (CPU)
+        run: |
+          python -m transaljam rnn-train --train data/augmented/train.tsv --dev data/augmented/dev.tsv --out /tmp/rnn-smoke \
+            --epochs 1 --limit 64 --batch 16 --warmup 2 --ctc 0.3 --sampling 0.25 --guided 0.1 --ema 0.999
+          python -m transaljam rnn-test --weights /tmp/rnn-smoke/best.pt --tsv data/ground_truth/dev_manuscript.tsv --beam 2

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transaljamiado"
+version = "1.0.0"
+description = "Automatic transliteration of aljamiado (Spanish Ajami) historical documents: rule table, augmentation, models, evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Matthias Gille Levenson" },
+  { name = "Olivier Brisville-Fertin" },
+  { name = "Thibault Clérice" },
+]
+dependencies = []           # the rule table, the augmentation, the metrics and the result tables need only the standard library
+
+[project.optional-dependencies]
+ml = [                      # training and testing ByT5 / mT5 / the byte RNN
+  "torch>=2.4",
+  "transformers>=4.50",
+  "datasets>=3",
+  "peft>=0.14",
+  "accelerate>=1.0",
+  "sentencepiece",
+  "protobuf",
+]
+hub = ["huggingface_hub>=0.25"]       # scripts/hf_download.py and hf_upload.py
+dev = []                              # the tests use unittest; nothing to install
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aljamiagen = ["data/*.tsv", "baselines/cache/*.tsv", "*.xsl"]

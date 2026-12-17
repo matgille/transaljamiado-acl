@@ -1,0 +1,17 @@
+Latin	Abjad	Unicode	Position	Probs	Regexp	ordre
+ḏ	ذ	U+0630	d → ḏ ; copiste « ذ » (1 extrait sur 4) / autres	0.80 / 0.05	d	1
+ḍ	ض	U+0636	d → ḍ	0.05	d	2
+ṭ	ط	U+0637	t → ṭ	0.05	t	3
+ṯ	ث	U+062B	t → ṯ (arabisation, sauf devant r)	0.02	t(?!r)	4
+ṣ	ص	U+0635	s → ṣ (arabisation)	0.01	s	5
+ẓ	ظ	U+0638	z → ẓ (arabisation)	0.10	z	6
+q	ڧ	U+06A7	c → q devant a, o, u (sauf ue, ui) ; taux tiré par extrait	0.05–0.15	c(?=[ao]|u(?![eiyī]))	7
+qü	ڧُو	U+06A7 U+064F U+0648	c → qü devant ue, ui ; même taux que q	0.05–0.15	cu(?=[eiī])	8
+ḥ	ح	U+062D	h → ḥ (sauf ch)	0.30	(?<!c)h	9
+ḫ	خ	U+062E	h → ḫ (sauf ch)	0.22	(?<!c)h	10
+ʿa	عَ	U+0639 U+064E	a initial, ou a après e/o (hiatus) ; taux tiré par extrait	0.05–0.10 (initial) / 0.10 (hiatus)	(^|(?<=\s))a|(?<=[eo])a	11
+ī	ِي	U+0650 U+064A	i tonique / atone (initial : اِي)	0.25 / 0.02	i	12
+ō	ُو	U+064F U+0648	o tonique : copiste « XVe » (1 sur 5) / autres ; atone 0.01 (initial : اُو)	0.15 / 0.02	o	13
+ū	ُو	U+064F U+0648	u tonique : copiste « XVe » (1 sur 5) / autres ; atone 0.01 (initial : اُو)	0.15 / 0.02	u	14
+e	ءَا / اِ	U+0621 U+064E U+0627 / U+0627 U+0650	copule e gardée (sinon y)	0.10	(^|(?<=\s))e(?=\s)	15
+*…*	abjad validé		passage arabe (lexique_arabe.tsv, formules_arabes.tsv), hors table	voir README	—	16

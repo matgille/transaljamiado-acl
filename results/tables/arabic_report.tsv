@@ -1,0 +1,7 @@
+system	no_arabic	with_arabic	arabic_only	rest_of_arabic_lines	dev_with_minus_no	ratio_with_over_no	arabic_minus_no	rest_minus_no	arabic_minus_rest
+Rulebase	8.2	10.0	14.0	8.2	+1.8	1.22	+5.8	+0.0	+5.8
+ByT5 base	7.8	17.8	37.1	9.7	+10.0	2.27	+29.3	+1.8	+27.4
+ByT5 augmented	5.1	8.5	14.1	6.4	+3.4	1.65	+9.0	+1.3	+7.7
+ByT5 dual input: Arabic + rulebase	4.5	7.0	11.9	4.9	+2.5	1.56	+7.4	+0.5	+6.9
+RNN dual: Arabic + rulebase	4.3	6.5	10.8	4.8	+2.2	1.51	+6.5	+0.5	+6.0
+Claude Opus 5.5	4.3	6.9	12.2	4.6	+2.6	1.61	+7.9	+0.3	+7.6

@@ -1,0 +1,326 @@
+Latin	Abjad	Unicode	Position	Probs	Regexp	ordre
+'			apostrophe d'élision : abjad écrit d'un tenant (deste)		'	1
+y	اِ 	U+0627 U+0650	y copule + e, séparé	0.2	(^|(?<=\s))y\s(?=e)	2
+y	اِ	U+0627 U+0650	y copule + e, collé (اِءَا)	0.6	(^|(?<=\s))y\s(?=e)	3
+y	ي	U+064A	y copule + e, collé (يَا, plus rare)	0.2	(^|(?<=\s))y\s(?=e)	4
+y	اِ 	U+0627 U+0650	y + voyelle séparé	0.2	(^|(?<=\s))y\s(?=[aou])	5
+y	اِ	U+0627 U+0650	y + voyelle collé	0.2	(^|(?<=\s))y\s(?=[aou])	6
+y	اِي	U+0627 U+0650 U+064A	y+ ya + voyelle collé	0.3	(^|(?<=\s))y\s(?=[aou])	7
+y	ي	U+064A	ya collé	0.3	(^|(?<=\s))y\s(?=[aou])	8
+y	اِ 	U+0627 U+0650	y + voyelle séparé	0.3	(^|(?<=\s))y\s(?=[i])	9
+y	اِ	U+0627 U+0650	y + voyelle collé	0.3	(^|(?<=\s))y\s(?=[i])	10
+y	اِي	U+0627 U+0650 U+064A	y+ ya + voyelle collé	0.4	(^|(?<=\s))y\s(?=[i])	11
+y	اِ 	U+0627 U+0650	y + cons séparé	0.5	(^|(?<=\s))y\s(?=[^aeoui])	12
+y	اِ	U+0627 U+0650	y + cons collé	0.5	(^|(?<=\s))y\s(?=[^aeoui])	13
+xc	س	U+0633	x simplifié devant c doux	0.7	xc(?=[eiéí])	14
+xc	كْس	U+0643 U+0652 U+0633	devant e/i (excelente)	0.3	xc(?=[eiéí])	15
+qv	qu	U+0071 U+0075	normalisation qv → qu		qv	16
+quj	qui	U+0071 U+0075 U+0069	normalisation j vocalique après qu		quj	17
+quy	qui	U+0071 U+0075 U+0069	normalisation y vocalique après qu		quy(?=[aeiou\s]|$)	18
+qü	ڧُو	U+06A7 U+064F U+0648	qaf + u prononcé (cuerpo → qüerpo)		qü	19
+quo	ڧُوُ	U+06A7 U+064F U+0648 U+064F	ڧ (c enrichi en q)		quo	20
+qua	ڧُوَ	U+06A7 U+064F U+0648 U+064E	ڧ (c enrichi en q)		qua	21
+quie	كِيَا	U+0643 U+0650 U+064A U+064E U+0627			quie	22
+quī	كِي	U+0643 U+0650 U+064A	qui final avec ي (aquī)		quī	23
+qui	كِ	U+0643 U+0650	qui final		qui(?=\s|$)	24
+qui	كِ	U+0643 U+0650			qui	25
+que	كَا	U+0643 U+064E U+0627			que	26
+ai	اَاِ	U+0627 U+064E U+0627 U+0650	ai initial (aire)	0.5	(^|(?<=\s))ai(?![aeiou])	27
+ai	اَيْ	U+0627 U+064E U+064A U+0652	ai initial (aire)	0.5	(^|(?<=\s))ai(?![aeiou])	28
+au	اَاُ	U+0627 U+064E U+0627 U+064F	au initial	0.45	(^|(?<=\s))au	29
+au	اَوْ	U+0627 U+064E U+0648 U+0652	au initial	0.45	(^|(?<=\s))au	30
+au	اَو	U+0627 U+064E U+0648	au initial	0.1	(^|(?<=\s))au	31
+a	اَ	U+0627 U+064E	initiale		(^|(?<=\s))a	32
+bla	بَل	U+0628 U+064E U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))bl(?=a)	33
+bla	بْل	U+0628 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])bl(?=a)	34
+bla	بَل	U+0628 U+064E U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])bl(?=a)	35
+ble	بَال	U+0628 U+064E U+0627 U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))bl(?=e)	36
+ble	بْل	U+0628 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])bl(?=e)	37
+ble	بَال	U+0628 U+064E U+0627 U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])bl(?=e)	38
+bli	بِل	U+0628 U+0650 U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))bl(?=i)	39
+bli	بْل	U+0628 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])bl(?=i)	40
+bli	بِل	U+0628 U+0650 U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])bl(?=i)	41
+blo	بُل	U+0628 U+064F U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))bl(?=[ou])	42
+blo	بْل	U+0628 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])bl(?=[ou])	43
+blo	بُل	U+0628 U+064F U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])bl(?=[ou])	44
+bra	بَر	U+0628 U+064E U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))br(?=a)	45
+bra	بْر	U+0628 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])br(?=a)	46
+bra	بَر	U+0628 U+064E U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])br(?=a)	47
+bre	بَار	U+0628 U+064E U+0627 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))br(?=e)	48
+bre	بْر	U+0628 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])br(?=e)	49
+bre	بَار	U+0628 U+064E U+0627 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])br(?=e)	50
+bri	بِر	U+0628 U+0650 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))br(?=i)	51
+bri	بْر	U+0628 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])br(?=i)	52
+bri	بِر	U+0628 U+0650 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])br(?=i)	53
+bro bru	بُر	U+0628 U+064F U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))br(?=[ou])	54
+bro bru	بْر	U+0628 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])br(?=[ou])	55
+bro bru	بُر	U+0628 U+064F U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])br(?=[ou])	56
+ca	ك	U+0643			c(?=a)	57
+sc	س	U+0633	sc devant e/i (initial, intervocalique, après consonne)		sc(?=[ei])	58
+ce ci	س	U+0633			c(?=[ei])	59
+ch	جّ	U+062C U+0651			ch	60
+cla	كَل	U+0643 U+064E U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))cl(?=a)	61
+cla	كْل	U+0643 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])cl(?=a)	62
+cla	كَل	U+0643 U+064E U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])cl(?=a)	63
+cle	كَال	U+0643 U+064E U+0627 U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))cl(?=e)	64
+cle	كْل	U+0643 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])cl(?=e)	65
+cle	كَال	U+0643 U+064E U+0627 U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])cl(?=e)	66
+cli	كِل	U+0643 U+0650 U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))cl(?=i)	67
+cli	كْل	U+0643 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])cl(?=i)	68
+cli	كِل	U+0643 U+0650 U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])cl(?=i)	69
+clo	كُل	U+0643 U+064F U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))cl(?=[ou])	70
+clo	كْل	U+0643 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])cl(?=[ou])	71
+clo	كُل	U+0643 U+064F U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])cl(?=[ou])	72
+co cu	ك	U+0643			c(?=[ou])	73
+cra	كَر	U+0643 U+064E U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))cr(?=a)	74
+cra	كْر	U+0643 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])cr(?=a)	75
+cra	كَر	U+0643 U+064E U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])cr(?=a)	76
+cre	كَار	U+0643 U+064E U+0627 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))cr(?=e)	77
+cre	كْر	U+0643 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])cr(?=e)	78
+cre	كَار	U+0643 U+064E U+0627 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])cr(?=e)	79
+cri	كِر	U+0643 U+0650 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))cr(?=i)	80
+cri	كْر	U+0643 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])cr(?=i)	81
+cri	كِر	U+0643 U+0650 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])cr(?=i)	82
+cro	كُر	U+0643 U+064F U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))cr(?=[ou])	83
+cro	كْر	U+0643 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])cr(?=[ou])	84
+cro	كُر	U+0643 U+064F U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])cr(?=[ou])	85
+da do du	د	U+062F			d(?=[aou])	86
+dra	دَر	U+062F U+064E U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))dr(?=a)	87
+dra	دْر	U+062F U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])dr(?=a)	88
+dra	دَر	U+062F U+064E U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])dr(?=a)	89
+dre	دَار	U+062F U+064E U+0627 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))dr(?=e)	90
+dre	دْر	U+062F U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])dr(?=e)	91
+dre	دَار	U+062F U+064E U+0627 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])dr(?=e)	92
+dri	دِر	U+062F U+0650 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))dr(?=i)	93
+dri	دْر	U+062F U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])dr(?=i)	94
+dri	دِر	U+062F U+0650 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])dr(?=i)	95
+dro dru	دُر	U+062F U+064F U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))dr(?=[ou])	96
+dro dru	دْر	U+062F U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])dr(?=[ou])	97
+dro dru	دُر	U+062F U+064F U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])dr(?=[ou])	98
+ḏra	ذَر	U+0630 U+064E U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ḏr(?=a)	99
+ḏra	ذْر	U+0630 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ḏr(?=a)	100
+ḏra	ذَر	U+0630 U+064E U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ḏr(?=a)	101
+ḏre	ذَار	U+0630 U+064E U+0627 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ḏr(?=e)	102
+ḏre	ذْر	U+0630 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ḏr(?=e)	103
+ḏre	ذَار	U+0630 U+064E U+0627 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ḏr(?=e)	104
+ḏri	ذِر	U+0630 U+0650 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ḏr(?=i)	105
+ḏri	ذْر	U+0630 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ḏr(?=i)	106
+ḏri	ذِر	U+0630 U+0650 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ḏr(?=i)	107
+ḏro dru	ذُر	U+0630 U+064F U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ḏr(?=[ou])	108
+ḏro dru	ذْر	U+0630 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ḏr(?=[ou])	109
+ḏro dru	ذُر	U+0630 U+064F U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ḏr(?=[ou])	110
+ḍra	ضَر	U+0636 U+064E U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ḍr(?=a)	111
+ḍra	ضْر	U+0636 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ḍr(?=a)	112
+ḍra	ضَر	U+0636 U+064E U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ḍr(?=a)	113
+ḍre	ضَار	U+0636 U+064E U+0627 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ḍr(?=e)	114
+ḍre	ضْر	U+0636 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ḍr(?=e)	115
+ḍre	ضَار	U+0636 U+064E U+0627 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ḍr(?=e)	116
+ḍri	ضِر	U+0636 U+0650 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ḍr(?=i)	117
+ḍri	ضْر	U+0636 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ḍr(?=i)	118
+ḍri	ضِر	U+0636 U+0650 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ḍr(?=i)	119
+ḍro dru	ضُر	U+0636 U+064F U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ḍr(?=[ou])	120
+ḍro dru	ضْر	U+0636 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ḍr(?=[ou])	121
+ḍro dru	ضُر	U+0636 U+064F U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ḍr(?=[ou])	122
+e	ءَا	U+0621 U+064E U+0627	initiale		(^|(?<=\s))e	123
+fla	ڢَل	U+06A2 U+064E U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))fl(?=a)	124
+fla	ڢْل	U+06A2 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])fl(?=a)	125
+fla	ڢَل	U+06A2 U+064E U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])fl(?=a)	126
+fle	ڢَال	U+06A2 U+064E U+0627 U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))fl(?=e)	127
+fle	ڢْل	U+06A2 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])fl(?=e)	128
+fle	ڢَال	U+06A2 U+064E U+0627 U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])fl(?=e)	129
+fli	ڢِل	U+06A2 U+0650 U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))fl(?=i)	130
+fli	ڢْل	U+06A2 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])fl(?=i)	131
+fli	ڢِل	U+06A2 U+0650 U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])fl(?=i)	132
+flo	ڢُل	U+06A2 U+064F U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))fl(?=o)	133
+flo	ڢْل	U+06A2 U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])fl(?=o)	134
+flo	ڢُل	U+06A2 U+064F U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])fl(?=o)	135
+fra	ڢَر	U+06A2 U+064E U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))fr(?=a)	136
+fra	ڢْر	U+06A2 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])fr(?=a)	137
+fra	ڢَر	U+06A2 U+064E U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])fr(?=a)	138
+fre	ڢَار	U+06A2 U+064E U+0627 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))fr(?=e)	139
+fre	ڢْر	U+06A2 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])fr(?=e)	140
+fre	ڢَار	U+06A2 U+064E U+0627 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])fr(?=e)	141
+fri	ڢِر	U+06A2 U+0650 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))fr(?=i)	142
+fri	ڢْر	U+06A2 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])fr(?=i)	143
+fri	ڢِر	U+06A2 U+0650 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])fr(?=i)	144
+fro	ڢُر	U+06A2 U+064F U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))fr(?=[ou])	145
+fro	ڢْر	U+06A2 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])fr(?=[ou])	146
+fro	ڢُر	U+06A2 U+064F U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])fr(?=[ou])	147
+ge	ج	U+062C			g(?=[ei])	148
+gla	غَل	U+063A U+064E U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))gl(?=a)	149
+gla	غْل	U+063A U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])gl(?=a)	150
+gla	غَل	U+063A U+064E U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])gl(?=a)	151
+gle	غَال	U+063A U+064E U+0627 U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))gl(?=e)	152
+gle	غْل	U+063A U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])gl(?=e)	153
+gle	غَال	U+063A U+064E U+0627 U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])gl(?=e)	154
+gli	غِل	U+063A U+0650 U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))gl(?=i)	155
+gli	غْل	U+063A U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])gl(?=i)	156
+gli	غِل	U+063A U+0650 U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])gl(?=i)	157
+glo	غُل	U+063A U+064F U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))gl(?=[ou])	158
+glo	غْل	U+063A U+0652 U+0644	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])gl(?=[ou])	159
+glo	غُل	U+063A U+064F U+0644	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])gl(?=[ou])	160
+gra	غَر	U+063A U+064E U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))gr(?=a)	161
+gra	غْر	U+063A U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])gr(?=a)	162
+gra	غَر	U+063A U+064E U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])gr(?=a)	163
+gre	غَار	U+063A U+064E U+0627 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))gr(?=e)	164
+gre	غْر	U+063A U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])gr(?=e)	165
+gre	غَار	U+063A U+064E U+0627 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])gr(?=e)	166
+gri	غِر	U+063A U+0650 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))gr(?=i)	167
+gri	غْر	U+063A U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])gr(?=i)	168
+gri	غِر	U+063A U+0650 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])gr(?=i)	169
+gro gru	غُر	U+063A U+064F U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))gr(?=[ou])	170
+gro gru	غْر	U+063A U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])gr(?=[ou])	171
+gro gru	غُر	U+063A U+064F U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])gr(?=[ou])	172
+gü	غُو	U+063A U+064F U+0648			gü	173
+gu	غ	U+063A	gue gui		gu(?=[eiī])	174
+yod	ي	U+064A	i entre voyelles (maior, traia, aiuda)		(?<=[aeouَُا])i(?=[aeou])	175
+ui	ُوِ	U+064F U+0648 U+0650			ui(?![aeiou])	176
+i	ِ	U+0650	اِ 		i(?=\s|$)	177
+I(s)	يْ	U+064A U+0652	terminaison verbale -ais/-eis		(?<=[ae])i(?=s(?:\s|$))	178
+is	ِ	U+0650	-is final après consonne (mis)		(?<=[^aeiou\s])i(?=s(?:\s|$))	179
+nr	نْرّ	U+0646 U+0652 U+0631 U+0651	r fort après n (honrra)		nrr?	180
+oa	اُاَ	U+0627 U+064F U+0627 U+064E	oa initial (+ alif)	0.6667	(^|(?<=\s))oa	181
+oa	اُؤَ	U+0627 U+064F U+0624 U+064E	oa initial (+ alif)	0.3333	(^|(?<=\s))oa	182
+oa	ُاَ	U+064F U+0627 U+064E	oa final (canoa, canoas)	0.6667	oa(?=s?(?:\s|$))	183
+oa	ُؤَ	U+064F U+0624 U+064E	oa final (canoa, canoas)	0.3333	oa(?=s?(?:\s|$))	184
+ī	اِي	U+0627 U+0650 U+064A	ī initial		(^|(?<=\s))ī	185
+ō ū	اُو	U+0627 U+064F U+0648	ō/ū initial		(^|(?<=\s))[ōū]	186
+o u	اُ	U+0627 U+064F	initiale	0.96	(^|(?<=\s))[ou]	187
+o u	اءُ	U+0627 U+0621 U+064F	initiale	0.02	(^|(?<=\s))[ou]	188
+o u	اؤُ	U+0627 U+0624 U+064F	initiale	0.02	(^|(?<=\s))[ou]	189
+pla	بَّل	U+0628 U+0651 U+064E U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))pl(?=a)	190
+pla	بّْل	U+0628 U+0651 U+0652 U+0644	après voyelle, sans anaptyxe	0.2	(?<=[aeiouīōūَُِا])pl(?=a)	191
+pla	بَّل	U+0628 U+0651 U+064E U+0644	après voyelle, anaptyxe	0.8	(?<=[aeiouīōūَُِا])pl(?=a)	192
+ple	بَّال	U+0628 U+0651 U+064E U+0627 U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))pl(?=e)	193
+ple	بّْل	U+0628 U+0651 U+0652 U+0644	après voyelle, sans anaptyxe	0.2	(?<=[aeiouīōūَُِا])pl(?=e)	194
+ple	بَّال	U+0628 U+0651 U+064E U+0627 U+0644	après voyelle, anaptyxe	0.8	(?<=[aeiouīōūَُِا])pl(?=e)	195
+pli	بِّل	U+0628 U+0651 U+0650 U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))pl(?=i)	196
+pli	بّْل	U+0628 U+0651 U+0652 U+0644	après voyelle, sans anaptyxe	0.2	(?<=[aeiouīōūَُِا])pl(?=i)	197
+pli	بِّل	U+0628 U+0651 U+0650 U+0644	après voyelle, anaptyxe	0.8	(?<=[aeiouīōūَُِا])pl(?=i)	198
+plo	بُّل	U+0628 U+0651 U+064F U+0644	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))pl(?=[ou])	199
+plo	بّْل	U+0628 U+0651 U+0652 U+0644	après voyelle, sans anaptyxe	0.2	(?<=[aeiouīōūَُِا])pl(?=[ou])	200
+plo	بُّل	U+0628 U+0651 U+064F U+0644	après voyelle, anaptyxe	0.8	(?<=[aeiouīōūَُِا])pl(?=[ou])	201
+pra	بَّر	U+0628 U+0651 U+064E U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))pr(?=a)	202
+pra	بّْر	U+0628 U+0651 U+0652 U+0631	après voyelle, sans anaptyxe	0.2	(?<=[aeiouīōūَُِا])pr(?=a)	203
+pra	بَّر	U+0628 U+0651 U+064E U+0631	après voyelle, anaptyxe	0.8	(?<=[aeiouīōūَُِا])pr(?=a)	204
+pre	بَّار	U+0628 U+0651 U+064E U+0627 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))pr(?=e)	205
+pre	بّْر	U+0628 U+0651 U+0652 U+0631	après voyelle, sans anaptyxe	0.2	(?<=[aeiouīōūَُِا])pr(?=e)	206
+pre	بَّار	U+0628 U+0651 U+064E U+0627 U+0631	après voyelle, anaptyxe	0.8	(?<=[aeiouīōūَُِا])pr(?=e)	207
+pri	بِّر	U+0628 U+0651 U+0650 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))pr(?=i)	208
+pri	بّْر	U+0628 U+0651 U+0652 U+0631	après voyelle, sans anaptyxe	0.2	(?<=[aeiouīōūَُِا])pr(?=i)	209
+pri	بِّر	U+0628 U+0651 U+0650 U+0631	après voyelle, anaptyxe	0.8	(?<=[aeiouīōūَُِا])pr(?=i)	210
+pro pru	بُّر	U+0628 U+0651 U+064F U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))pr(?=[ou])	211
+pro pru	بّْر	U+0628 U+0651 U+0652 U+0631	après voyelle, sans anaptyxe	0.2	(?<=[aeiouīōūَُِا])pr(?=[ou])	212
+pro pru	بُّر	U+0628 U+0651 U+064F U+0631	après voyelle, anaptyxe	0.8	(?<=[aeiouīōūَُِا])pr(?=[ou])	213
+r	رّ	U+0631 U+0651	r fort initial (r, rr)		(^|(?<=\s))rr?	214
+rr	رّ	U+0631 U+0651			rr	215
+lr sr	رّ	U+0631 U+0651	r fort après l ou s (alrededor, israel)		(?<=[ls])rr?	216
+ss	ش	U+0634			ss	217
+tra	تَر	U+062A U+064E U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))tr(?=a)	218
+tra	تْر	U+062A U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])tr(?=a)	219
+tra	تَر	U+062A U+064E U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])tr(?=a)	220
+tre	تَار	U+062A U+064E U+0627 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))tr(?=e)	221
+tre	تْر	U+062A U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])tr(?=e)	222
+tre	تَار	U+062A U+064E U+0627 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])tr(?=e)	223
+tri	تِر	U+062A U+0650 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))tr(?=i)	224
+tri	تْر	U+062A U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])tr(?=i)	225
+tri	تِر	U+062A U+0650 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])tr(?=i)	226
+tro tru	تُر	U+062A U+064F U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))tr(?=[ou])	227
+tro tru	تْر	U+062A U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])tr(?=[ou])	228
+tro tru	تُر	U+062A U+064F U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])tr(?=[ou])	229
+ṭra	طَر	U+0637 U+064E U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ṭr(?=a)	230
+ṭra	طْر	U+0637 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ṭr(?=a)	231
+ṭra	طَر	U+0637 U+064E U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ṭr(?=a)	232
+ṭre	طَار	U+0637 U+064E U+0627 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ṭr(?=e)	233
+ṭre	طْر	U+0637 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ṭr(?=e)	234
+ṭre	طَار	U+0637 U+064E U+0627 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ṭr(?=e)	235
+ṭri	طِر	U+0637 U+0650 U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ṭr(?=i)	236
+ṭri	طْر	U+0637 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ṭr(?=i)	237
+ṭri	طِر	U+0637 U+0650 U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ṭr(?=i)	238
+ṭro tru	طُر	U+0637 U+064F U+0631	initial ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))ṭr(?=[ou])	239
+ṭro tru	طْر	U+0637 U+0652 U+0631	après voyelle, sans anaptyxe	0.8	(?<=[aeiouīōūَُِا])ṭr(?=[ou])	240
+ṭro tru	طُر	U+0637 U+064F U+0631	après voyelle, anaptyxe	0.2	(?<=[aeiouīōūَُِا])ṭr(?=[ou])	241
+iu	ِيُ	U+0650 U+064A U+064F			(?<![aeiouīōūَُِا])iu	242
+oi	ُيْ	U+064F U+064A U+0652		0.36	oi(?![aeiou])	243
+oi	ُيِ	U+064F U+064A U+0650		0.36	oi(?![aeiou])	244
+oi	ُاِ	U+064F U+0627 U+0650		0.18	oi(?![aeiou])	245
+oi	ُي	U+064F U+064A	sans sukun	0.1	oi(?![aeiou])	246
+u	اُ	U+0627 U+064F	initiale ou après voyelle		(^|(?<=[\saeio]))u	247
+y	اِ	U+0627 U+0650			(?:^|(?<=\s))y(?=\s|$)	248
+y	اِ	U+0627 U+0650	y initial devant consonne (yre, ybor, yva)		(^|(?<=\s))y(?=[^aeiou\s])	249
+ei	َايْ	U+064E U+0627 U+064A U+0652		0.36	ei(?![aeiou])	250
+ea	ءَااَ	U+0621 U+064E U+0627 U+0627 U+064E	à l'initiale		(^|(?<=\s))ea	251
+ea	َااَ	U+064E U+0627 U+0627 U+064E	après consonne		(?<=[^aeiou])ea	252
+eu	ءَاوْ	U+0621 U+064E U+0627 U+0648 U+0652	à l'intiale	0.5	(^|(?<=\s))eu	253
+eu	ءَااُ	U+0621 U+064E U+0627 U+0627 U+064F	à l'intiale	0.5	(^|(?<=\s))eu	254
+eu	َااُ	U+064E U+0627 U+0627 U+064F	après consonne	0.5	(?<=[^aeiou])eu	255
+eu	َاوْ	U+064E U+0627 U+0648 U+0652	après consonne	0.5	(?<=[^aeiou])eu	256
+ei	َااِ	U+064E U+0627 U+0627 U+0650	après consonne	0.18	ei(?![aeiou])	257
+ei	َايِ	U+064E U+0627 U+064A U+0650	après consonne	0.36	ei(?![aeiou])	258
+ei	َاي	U+064E U+0627 U+064A	sans sukun	0.1	ei(?![aeiou])	259
+ai	َيْ	U+064E U+064A U+0652		0.36	ai(?![aeiou])	260
+ai	َيِ	U+064E U+064A U+0650		0.36	ai(?![aeiou])	261
+ai	َاِ	U+064E U+0627 U+0650		0.18	ai(?![aeiou])	262
+ai	َي	U+064E U+064A	sans sukun	0.1	ai(?![aeiou])	263
+d	د	U+062F	initiale ou après consonne		(^|(?<=[^aeiouīōūَُِا]|\s))d	264
+d	د	U+062F	initiale ou après consonne		d	265
+e	َا	U+064E U+0627	après consonne		(?<=[^aeiouīōūَُِا])e	266
+ee	ءَا	U+0621 U+064E U+0627	e après e (leer)		(?<=[eا])e	267
+e	ءَا	U+0621 U+064E U+0627	e après kasra (y copule collé)		(?<=ِ)e	268
+e	ءَا	U+0621 U+064E U+0627	après voyelle	0.5	(?<=[aeoَُا])e	269
+e	ئَا	U+0626 U+064E U+0627	après voyelle	0.5	(?<=[aeoَُا])e	270
+i	اِ	U+0627 U+0650	initiale ou après voyelle		(^|(?<=[aeiou\s]))i	271
+ia	ِيَ	U+0650 U+064A U+064E			ia	272
+ie	ِيَا	U+0650 U+064A U+064E U+0627			ie	273
+io	ِيُ	U+0650 U+064A U+064F			io	274
+nn	نّ	U+0646 U+0651			nn	275
+ta	تَ	U+062A U+064E			ta	276
+to tu	تُ	U+062A U+064F			t(?:o|u(?![aeiou]))	277
+ua	ُوَ	U+064F U+0648 U+064E			ua	278
+ue	ُوَا	U+064F U+0648 U+064E U+0627			ue	279
+uo	ُوُ	U+064F U+0648 U+064F			uo	280
+xç	س	U+0633	x simplifié devant c doux	0.7	xç	281
+xç	كْس	U+0643 U+0652 U+0633	exçelente	0.3	xç	282
+x	ش	U+0634	devant voyelle	0.5	x(?=[aeiouyَُِا])	283
+x	شّ	U+0634 U+0651	devant voyelle	0.5	x(?=[aeiouyَُِا])	284
+x	ش	U+0634	fin de mot		x(?=\s|$)	285
+x	ش	U+0634	devant consonne, simplifié (estraño)	0.9	x	286
+x	كْس	U+0643 U+0652 U+0633	devant consonne, kç (exception)	0.1	x	287
+a	َ	U+064E	après consonne		a	288
+ī	ِي	U+0650 U+064A	i avec ي de prolongation		ī	289
+ō ū	ُو	U+064F U+0648	o/u avec و de prolongation		[ōū]	290
+ṣ	ص	U+0635	lettre arabe (arabisation, couverture)		ṣ	291
+ẓ	ظ	U+0638	lettre arabe (arabisation, couverture)		ẓ	292
+ṯ	ث	U+062B	lettre arabe (arabisation, couverture)		ṯ	293
+ḏ	ذ	U+0630	lettre variante (enrichissement)		ḏ	294
+ḍ	ض	U+0636	lettre variante (enrichissement)		ḍ	295
+ṭ	ط	U+0637	lettre variante (enrichissement)		ṭ	296
+ḥ	ح	U+062D	lettre variante (enrichissement)		ḥ	297
+ḫ	خ	U+062E	lettre variante (enrichissement)		ḫ	298
+ʿ	ع	U+0639	lettre variante (enrichissement)		ʿ	299
+b	ب	U+0628			b	300
+c	ك	U+0643			c	301
+ç	س	U+0633			ç	302
+f	ڢ	U+06A2			f	303
+g	غ	U+063A			g	304
+h	ه	U+0647			h	305
+i	ِ	U+0650			i	306
+j	ج	U+062C			j	307
+k	ك	U+0643			k	308
+q	ڧ	U+06A7			q	309
+l	ل	U+0644			l	310
+m	م	U+0645			m	311
+n	ن	U+0646			n	312
+ñ	نّ	U+0646 U+0651			ñ	313
+o	ُ	U+064F			o	314
+p	بّ	U+0628 U+0651			p	315
+r	ر	U+0631			r	316
+s	ش	U+0634			s	317
+t	ت	U+062A			t	318
+u	ُ	U+064F			u	319
+v	ب	U+0628			v	320
+y	ي	U+064A			y	321
+z	ز	U+0632			z	322
+hiatus	\1ا	U+0627	deux harakat consécutives		([َُِ])(?=[َُِ])	323
+sukun	\1ْ	U+0652	consonne devant consonne ou fin de mot		([بتثجحخدذرزسشصضطظعغفقكلمنهڢڧ]ّ?)(?=[بتثجحخدذرزسشصضطظعغفقكلمنهڢڧ]|\s|$)	324
+لْل	لّ	U+0644 U+0651			لْل	325

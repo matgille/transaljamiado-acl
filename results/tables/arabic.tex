@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{1}{c}{No Arabic} & \multicolumn{3}{c}{Lines with Arabic} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}
+Model & CER$\downarrow$ & Aljamiado$\downarrow$ & Arabic$\downarrow$ & $\Delta\downarrow$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Rule-based (no training)}} \\
+Rulebase & 8.2 & 8.2 & 14.0 & \textbf{+5.8} \\
+\midrule
+\multicolumn{5}{l}{\textit{Non-augmented data}} \\
+ByT5 base & 7.8 & 9.7 & 37.1 & +27.4 \\
+\midrule
+\multicolumn{5}{l}{\textit{Augmented data}} \\
+ByT5 augmented & 5.1 & 6.4 & 14.1 & +7.7 \\
+ByT5 dual input: Arabic + rulebase & 4.5 & 4.9 & 11.9 & +6.9 \\
+RNN dual: Arabic + rulebase & \textbf{4.3} & 4.8 & \textbf{10.8} & +6.0 \\
+\midrule
+\multicolumn{5}{l}{\textit{Prompt with examples}} \\
+Claude Opus 5.5 & \textbf{4.3} & \textbf{4.6} & 12.2 & +7.6 \\
+\bottomrule
+\end{tabular}
+\caption{CER (\%) on the out-of-domain test set. Lines without Arabic have no quoted passage; on the lines with Arabic, ``Aljamiado'' scores the text outside the passages (between asterisks) and ``Arabic'' the passages only; $\Delta$ is Arabic minus Aljamiado, in points, on the same lines. Bold: best of the column; $\downarrow$: lower is better.}
+\label{tab:arabic}
+\end{table}

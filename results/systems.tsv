@@ -1,0 +1,19 @@
+id	label	group	plain	purged	paper
+rulebase	Rulebase	baseline			yes
+byt5_original	ByT5 base	original data	byt5_original.tsv	byt5_original_purged.tsv	yes
+byt5_augmented	ByT5 augmented	augmented	byt5_augmented.tsv	byt5_augmented_purged.tsv	yes
+byt5_dual_augmented	ByT5 dual input: Arabic + rulebase	augmented	byt5_dual_augmented.tsv		yes
+byt5_dual_original	ByT5 original data, dual input	original data	byt5_dual_original.tsv		yes
+mt5_augmented	mT5 augmented	augmented	mt5_augmented.tsv		yes
+mt5_dual_augmented	mT5 dual input: Arabic + rulebase	augmented	mt5_dual_augmented.tsv		yes
+mt5_original	mT5 original data	original data	mt5_original.tsv		yes
+mt5_dual_original	mT5 original data, dual input	original data	mt5_dual_original.tsv		yes
+rnn_augmented_best	RNN	augmented	rnn_augmented_best.tsv	rnn_augmented_best_purged.tsv	yes
+rnn_augmented_avg	RNN (avg last 5)	augmented	rnn_augmented_avg.tsv	rnn_augmented_avg_purged.tsv	no
+rnn_dual_augmented	RNN dual: Arabic + rulebase	augmented	rnn_dual_augmented.tsv	rnn_dual_augmented_purged.tsv	yes
+rnn_original_best	RNN original data	original data	rnn_original_best.tsv	rnn_original_best_purged.tsv	yes
+rnn_original_avg	RNN original data (avg last 5)	original data	rnn_original_avg.tsv	rnn_original_avg_purged.tsv	no
+rnn_dual_original	RNN original data, dual input	original data	rnn_dual_original.tsv		yes
+claude_opus_5_5	Claude Opus 5.5	zero-shot	claude_opus_5_5.tsv		yes
+mistral_large_3	Mistral Large 3	zero-shot	mistral_large_3.tsv		yes
+qwen4_35b_a3b	Qwen4 35B-A3B (local)	zero-shot	qwen4_35b_a3b.tsv		yes
