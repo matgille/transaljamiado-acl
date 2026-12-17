@@ -25,7 +25,7 @@ import unicodedata
 from pathlib import Path
 
 from . import paths
-from .data import read_tsv
+from .data import one_line, read_tsv
 from .metrics import corpus_cer, print_report
 
 MAX_SOURCE = 511
@@ -185,11 +185,19 @@ def train(a):
 # ---------------------------------------------------------------------------------------------------------------------
 # Testing and prediction
 # ---------------------------------------------------------------------------------------------------------------------
-def load_adapter(adapter, base=None, device=None):
-    """(model, tokenizer, draft) of a trained directory.  Older adapters have no ``draft`` key: their directory name decides."""
+PRECISIONS = ("fp32", "bf16", "fp16", "int8", "bnb-int8", "nf4")
+
+
+def load_adapter(adapter, base=None, device=None, precision="fp32"):
+    """(model, tokenizer, draft) of a trained directory.  Older adapters have no ``draft`` key: their directory name decides.
+
+    ``precision``: fp32 (the paper), bf16 / fp16 (the weights are cast), int8 (the adapter is merged, then dynamic int8 quantisation
+    of the linear layers, CPU only), bnb-int8 / nf4 (bitsandbytes 8-bit / 4-bit base weights under the LoRA, CUDA only)."""
     import torch
     from peft import PeftModel
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+    if precision not in PRECISIONS:
+        raise ValueError(f"precision must be one of {PRECISIONS}, not {precision!r}")
     adapter = Path(adapter)
     if adapter.is_file():
         adapter = adapter.parent
@@ -197,13 +205,26 @@ def load_adapter(adapter, base=None, device=None):
     config = json.load(open(adapter / "adapter_config.json")) if (adapter / "adapter_config.json").exists() else {}
     base_name = base or task.get("base") or config.get("base_model_name_or_path") or BASES["byt5"]
     draft = task.get("draft", "correct" in adapter.resolve().name.lower())
-    device = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
+    device = "cpu" if precision == "int8" else (device or ("cuda:0" if torch.cuda.is_available() else "cpu"))
     tokenizer = AutoTokenizer.from_pretrained(adapter)
+    if precision.startswith("bnb") or precision == "nf4":
+        from transformers import BitsAndBytesConfig
+        config = (BitsAndBytesConfig(load_in_8bit=True) if precision == "bnb-int8" else
+                  BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16))
+        model = AutoModelForSeq2SeqLM.from_pretrained(base_name, quantization_config=config, device_map={"": 0})
+        model = PeftModel.from_pretrained(model, str(adapter)) if task.get("lora", True) else model
+        return model.eval(), tokenizer, draft
     model = AutoModelForSeq2SeqLM.from_pretrained(base_name).to(device)
     if task.get("lora", True):
         model = PeftModel.from_pretrained(model, str(adapter)).to(device)
     else:
         model = AutoModelForSeq2SeqLM.from_pretrained(str(adapter)).to(device)
+    if precision in ("bf16", "fp16", "int8") and hasattr(model, "merge_and_unload"):
+        model = model.merge_and_unload()                                # the adapter is folded into the weights
+    if precision in ("bf16", "fp16"):
+        model = model.to(torch.bfloat16 if precision == "bf16" else torch.float16)
+    elif precision == "int8":
+        model = torch.ao.quantization.quantize_dynamic(model.float().cpu(), {torch.nn.Linear}, dtype=torch.qint8)
     return model.eval(), tokenizer, draft
 
 
@@ -263,7 +284,7 @@ def test(a):
         with open(a.out, "w", encoding="utf-8") as f:
             f.write("line\tlatin\n")
             for k, h in enumerate(hyps, 1):
-                f.write(f"{k}\t{h}\n")
+                f.write(f"{k}\t{one_line(h)}\n")
 
 
 def predict(a):

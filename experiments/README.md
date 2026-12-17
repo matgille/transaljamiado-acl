@@ -9,6 +9,7 @@ Run from the repository root, in this order. Scripts 01 and 05 need no GPU; 02â€
 | `03_mt5.sh` | mT5: original, augmented, plain and dual input | 25 min each |
 | `04_rnn.sh` | byte RNN: original / augmented, single / dual input | about 70 min each |
 | `05_tables.sh` | `results/tables/*` from `results/hypotheses/*` | seconds |
+| `06_quantization.sh` | CER at fp32 / int8 / nf4 of the two dual-input models | 10 min |
 
 The models land in `models/` (git-ignored) and the hypotheses in `results/hypotheses/`, where `make tables` scores them.
 Seeds are fixed (`--seed 42` for ByT5/mT5, `--seed 0` for the RNN), but GPU training is not bit-reproducible: expect a few tenths of a

@@ -5,6 +5,11 @@ def has_arabic(text):
     return any("؀" <= c <= "ۿ" for c in text)
 
 
+def one_line(text):
+    """A model output on one TSV cell: line breaks and tabs become spaces (a generated text can contain them)."""
+    return " ".join(text.replace("\t", " ").split("\n"))
+
+
 def read_tsv(path):
     """List of (source, target) pairs of ``source<TAB>target[<TAB>...]``.
 

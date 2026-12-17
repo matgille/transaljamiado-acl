@@ -10,7 +10,7 @@ import argparse
 import torch
 
 from .. import paths
-from ..data import read_tsv
+from ..data import one_line, read_tsv
 from ..metrics import corpus_cer, print_report
 from .model import Seq2Seq
 from .train import add_rulebase, evaluate
@@ -40,7 +40,7 @@ def main(argv=None):
         with open(a.out, "w", encoding="utf-8") as f:
             f.write("line\tlatin\n")
             for n, h in enumerate(hyps, 1):
-                f.write(f"{n}\t{h}\n")
+                f.write(f"{n}\t{one_line(h)}\n")
 
 
 if __name__ == "__main__":

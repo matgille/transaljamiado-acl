@@ -1,7 +1,7 @@
 # Everything below runs on a laptop with the standard library only, except `make ml-tests`.
 PY ?= python3
 
-.PHONY: install test tables check-data ml-tests all
+.PHONY: install test tables check-data ml-tests all quantization
 
 install:           ## editable install (core, no dependencies)
 	$(PY) -m pip install -e .
@@ -26,3 +26,6 @@ ml-tests:          ## torch tests (model shapes, a 4-line training step)
 	$(PY) -m unittest discover -s tests -p "test_ml_*.py" -v
 
 all: test check-data check-tables
+
+quantization:      ## recompute the error rates of the quantisation table from its stored hypotheses
+	$(PY) -m transaljam quantization --rescore

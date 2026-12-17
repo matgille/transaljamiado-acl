@@ -9,7 +9,7 @@ One repository per model family, one sub-folder per variant:
     python scripts/hf_models.py upload   --org YOUR_ORG --yes           # uploads (public; --private for private repositories)
     python scripts/hf_models.py download --org YOUR_ORG [--only byt5-augmented]   # into models/<family>-<variant>/
 
-The list of models is ``experiments/models.tsv``.  Each repository gets a README.md (model card) listing its variants and their
+The list of models is ``src/transaljam/models.tsv``.  Each repository gets a README.md (model card) listing its variants and their
 results, generated from ``results/``.  The models are released under CC BY-NC-SA 4.0 like the data.  Nothing is uploaded without ``--yes``.
 """
 import argparse
@@ -29,7 +29,7 @@ USAGE = {"lora": "python -m transaljam seq2seq test --adapter models/{local}",
 
 
 def read_models():
-    with open(ROOT / "experiments" / "models.tsv", encoding="utf-8", newline="") as handle:
+    with open(ROOT / "src" / "transaljam" / "models.tsv", encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle, delimiter="\t"))
 
 
@@ -121,7 +121,7 @@ def main(argv=None):
     ap.add_argument("action", choices=["upload", "download"])
     ap.add_argument("--org", required=True, help="Hugging Face user or organisation")
     ap.add_argument("--models", default=str(ROOT / "models"))
-    ap.add_argument("--only", nargs="*", help="local model names (experiments/models.tsv)")
+    ap.add_argument("--only", nargs="*", help="local model names (src/transaljam/models.tsv)")
     ap.add_argument("--yes", action="store_true", help="really upload")
     ap.add_argument("--private", action="store_true", help="create the repositories private (default: public)")
     a = ap.parse_args(argv)

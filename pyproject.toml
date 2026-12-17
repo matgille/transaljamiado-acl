@@ -26,7 +26,8 @@ ml = [                      # training and testing ByT5 / mT5 / the byte RNN
   "sentencepiece",
   "protobuf",
 ]
-hub = ["huggingface_hub>=0.25"]       # scripts/hf_download.py and hf_upload.py
+hub = ["huggingface_hub>=0.25"]       # scripts/hf_models.py, and the download of `transaljam transliterate --model <name>`
+quant = ["bitsandbytes"]              # the bnb-int8 and nf4 precisions of `transaljam quantization` (CUDA)
 dev = []                              # the tests use unittest; nothing to install
 
 [tool.setuptools.packages.find]
@@ -34,3 +35,4 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 aljamiagen = ["data/*.tsv", "baselines/cache/*.tsv", "*.xsl"]
+transaljam = ["models.tsv"]

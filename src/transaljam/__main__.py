@@ -3,6 +3,8 @@ import importlib
 import sys
 
 COMMANDS = {
+    "transliterate": ("transaljam.annotate", "transliterate new text with a trained model (Hub name or local path; dual or not)"),
+    "quantization": ("transaljam.quantization", "CER, size and speed of the models at lower precision"),
     "score": ("transaljam.score", "score all systems on the ground truth: the results table"),
     "arabic-report": ("transaljam.arabic_report", "CER on the Arabic passages against the aljamiado text"),
     "seq2seq": ("transaljam.seq2seq", "train / test ByT5 and mT5 (plain or with the rule-based draft)"),
