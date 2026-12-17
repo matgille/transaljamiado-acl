@@ -66,7 +66,7 @@ scripts/hf_models.py     upload / download the trained models on the Hugging Fac
 docs/                    PROVENANCE.md, aljamiagen.md (how the rule table and the augmentation work), CHANGELOG.md
 ```
 
-One command line serves everything: `python -m transaljam {score, arabic-report, letter-cost, transliterate, quantization, seq2seq, rnn-train, rnn-test, track, code-switching}`.
+One command line serves everything: `python -m transaljam {score, arabic-report, letter-cost, variance, transliterate, quantization, seq2seq, rnn-train, rnn-test, track, code-switching}`.
 
 ## Transliterate your own text
 

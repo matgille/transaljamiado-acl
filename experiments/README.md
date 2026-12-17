@@ -40,6 +40,14 @@ All: 10 epochs, learning rate 1e-4, 200 warm-up steps then cosine decay to 10 %,
 dev CER, greedy dev decoding and beam 5 at test time, target limit 511.
 RNN: single input batch 96, lr 2e-3, 2,000 warm-up steps; dual input batch 48, lr 1.4e-3, 4,000 warm-up steps.
 
+## Variance over seeds
+
+The paper reports one run per model. To measure the spread, train each model with other seeds (the same hyper-parameters, `--seed 1`, `--seed 2`)
+and report `python -m transaljam variance --runs DIR`, where `DIR` holds `<system id>__seed<k>.tsv` hypotheses; the paper's run counts as the first
+seed (42 for ByT5 / mT5, 0 for the byte RNN) and the standard deviation appears from three runs. A Slurm job array for the 12 models x 2 seeds
+(24 tasks, one GPU each) is not tracked here because it holds the accounts and paths of one cluster; it only calls the commands of
+`02_byt5.sh`, `03_mt5.sh` and `04_rnn.sh` with `--seed`.
+
 ## Notes
 
 * `mt5-synthetic` reported a dev CER above 1 at epoch 1 (the model had not started to emit text); it ends at 6.0 %. Read the last
