@@ -40,5 +40,24 @@ class QuantizationTableTest(unittest.TestCase):
         self.assertFalse([r for r in self.rows if r["model"].startswith("rnn") and r["precision"] in ("bnb-int8", "nf4")])
 
 
+class CpuSpeedTableTest(unittest.TestCase):
+    def test_four_settings_per_model_and_consistent_rates(self):
+        import csv
+        with open(quantization.SPEED_TABLE, encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        self.assertEqual(len(rows), 8)
+        for row in rows:
+            self.assertAlmostEqual(float(row["ms_per_line"]), 1000 * float(row["seconds"]) / int(row["lines"]), delta=3)
+            self.assertAlmostEqual(float(row["lines_per_s"]) / (int(row["lines"]) / float(row["seconds"])), 1, delta=0.02)   # seconds are rounded to 0.1
+
+    def test_cpu_cer_is_close_to_the_gpu_table(self):
+        import csv
+        with open(quantization.SPEED_TABLE, encoding="utf-8", newline="") as handle:
+            full = {(r["model"], r["precision"]): r for r in csv.DictReader(handle, delimiter="\t") if r["lines"] == "823"}
+        table = {(r["model"], r["precision"]): r for r in quantization.read_table()}
+        for key, row in full.items():
+            self.assertAlmostEqual(float(row["cer"]), float(table[key]["cer"]), delta=0.005, msg=key)
+
+
 if __name__ == "__main__":
     unittest.main()

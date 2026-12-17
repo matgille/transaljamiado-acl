@@ -104,6 +104,23 @@ size less than 4-bit would suggest: the embeddings and the LoRA stay in 16 bits)
 CER. Seconds are in the table but only compare within a device (the dynamic int8 runs on the CPU). `pip install -e ".[quant]"` for
 bitsandbytes; `bash experiments/06_quantization.sh` reruns the study (about 10 minutes).
 
+### Speed on the CPU
+
+Measured on an AMD Ryzen 7 5800X (8 cores, 16 threads), no GPU, beam 5 (`python -m transaljam quantization --cpu-speed`,
+[`results/tables/cpu_speed.tsv`](results/tables/cpu_speed.tsv)). *Throughput*: 16 threads, batches of 16, the 823 test lines.
+*Latency*: one thread, one line at a time, the first 50 lines (its CER is on those 50 lines only).
+
+| Model | Precision | Size (MB) | CER % (823 lines) | Throughput (lines/s) | Latency (ms/line) |
+|---|---|---|---|---|---|
+| Byte RNN dual | fp32 | 103 | 5.22 | 3.2 | 370 |
+| Byte RNN dual | int8 | 27 | 5.18 | 4.5 | 179 |
+| ByT5 dual | fp32 | 1,199 | 5.56 | 1.1 | 2,451 |
+| ByT5 dual | int8 | 302 | 11.3 | 1.6 | 734 |
+
+The byte RNN at int8 is the practical CPU choice: same CER, about 14 times faster than ByT5 per line on one thread, 27 MB. ByT5's
+int8 is 3 times faster per line on one thread but at twice the error. The RNN does not gain from more threads (its beam search is
+bound by the step-by-step Python loop, not by the matrix products), ByT5 does.
+
 ## Replicate
 
 **The tables (no GPU).** `make tables` recomputes `results/tables/*` from `results/hypotheses/*`; `make check-tables` fails if they
