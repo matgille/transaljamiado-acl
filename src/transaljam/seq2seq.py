@@ -192,7 +192,7 @@ def load_adapter(adapter, base=None, device=None, precision="fp32"):
     """(model, tokenizer, draft) of a trained directory.  Older adapters have no ``draft`` key: their directory name decides.
 
     ``precision``: fp32 (the paper), bf16 / fp16 (the weights are cast), int8 (the adapter is merged, then dynamic int8 quantisation
-    of the linear layers, CPU only), bnb-int8 / nf4 (bitsandbytes 8-bit / 4-bit base weights under the LoRA, CUDA only)."""
+    of the linear layers, CPU only), bnb-int8 / nf4 (bitsandbytes 8-bit / 4-bit base weights under the LoRA, on the GPU or the CPU)."""
     import torch
     from peft import PeftModel
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
@@ -211,7 +211,7 @@ def load_adapter(adapter, base=None, device=None, precision="fp32"):
         from transformers import BitsAndBytesConfig
         config = (BitsAndBytesConfig(load_in_8bit=True) if precision == "bnb-int8" else
                   BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16))
-        model = AutoModelForSeq2SeqLM.from_pretrained(base_name, quantization_config=config, device_map={"": 0})
+        model = AutoModelForSeq2SeqLM.from_pretrained(base_name, quantization_config=config, device_map={"": device})
         model = PeftModel.from_pretrained(model, str(adapter)) if task.get("lora", True) else model
         return model.eval(), tokenizer, draft
     model = AutoModelForSeq2SeqLM.from_pretrained(base_name).to(device)

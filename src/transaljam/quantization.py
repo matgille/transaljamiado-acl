@@ -3,7 +3,7 @@
     python -m transaljam quantization        # the two dual-input models (ByT5, byte RNN) at fp32, int8 and nf4
 
 Precisions: fp32 (reference), bf16 / fp16 (weights cast), int8 (dynamic quantisation of the linear layers, adapter merged, runs on the
-CPU), bnb-int8 / nf4 (bitsandbytes, ByT5/mT5 on a CUDA GPU, the LoRA stays in 16 bits).  A combination that does not apply is skipped.
+CPU), bnb-int8 / nf4 (bitsandbytes, ByT5/mT5 on a GPU or on the CPU, the LoRA stays in 16 bits).  A combination that does not apply is skipped.
 Writes the hypotheses of each run to ``results/quantization/<model>__<precision>.tsv`` and one row per run to
 ``results/tables/quantization.tsv`` (CER, WER, space error rate with and without diacritics, size of the weights, seconds for the 823 lines;
 a row is replaced when the same combination is run again).  ``--rescore`` recomputes the error rates of the table from the stored hypotheses.
@@ -45,7 +45,7 @@ def rates(hypotheses, references):
 
 def applicable(model_name, precision, device):
     if precision in ("bnb-int8", "nf4"):
-        return model_name.split("-")[0] != "rnn" and device.startswith("cuda")
+        return model_name.split("-")[0] != "rnn"                     # bitsandbytes quantises the transformers, on the GPU or the CPU
     return True
 
 
@@ -107,6 +107,9 @@ def cpu_speed(a):
             rows = {(r["model"], r["precision"], r["threads"], r["batch"]): r for r in csv.DictReader(handle, delimiter="\t")}
     for name in a.models:
         for precision in a.precisions:
+            if not applicable(name, precision, "cpu"):
+                print(f"skip {name} {precision}")
+                continue
             model = Transliterator.from_pretrained(f"{a.models_dir}/{name}", precision=precision, device="cpu")
             for threads, batch, n in SETTINGS:
                 torch.set_num_threads(threads)

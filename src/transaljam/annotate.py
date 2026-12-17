@@ -74,7 +74,7 @@ class Transliterator:
     def from_pretrained(cls, source, variant=None, org=DEFAULT_ORG, precision="fp32", device=None, base=None):
         """``source``: model name (see ``registry()``), Hub repository + ``variant``, or a local directory / checkpoint file.
 
-        ``precision``: fp32, bf16, fp16, int8 (dynamic, CPU), and for ByT5/mT5 bnb-int8 / nf4 (bitsandbytes, CUDA)."""
+        ``precision``: fp32, bf16, fp16, int8 (dynamic, CPU), and for ByT5/mT5 bnb-int8 / nf4 (bitsandbytes, GPU or CPU)."""
         import torch
         if precision not in PRECISIONS:
             raise ValueError(f"precision must be one of {PRECISIONS}, not {precision!r}")

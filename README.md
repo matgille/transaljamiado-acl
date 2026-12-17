@@ -65,7 +65,7 @@ scripts/hf_models.py     upload / download the trained models on the Hugging Fac
 docs/                    PROVENANCE.md, aljamiagen.md (how the rule table and the augmentation work)
 ```
 
-One command line serves everything: `python -m transaljam {score, arabic-report, transliterate, quantization, seq2seq, rnn-train, rnn-test, track, code-switching}`.
+One command line serves everything: `python -m transaljam {score, arabic-report, letter-cost, transliterate, quantization, seq2seq, rnn-train, rnn-test, track, code-switching}`.
 
 ## Transliterate your own text
 
@@ -115,11 +115,35 @@ Measured on an AMD Ryzen 7 5800X (8 cores, 16 threads), no GPU, beam 5 (`python 
 | Byte RNN dual | fp32 | 103 | 5.22 | 3.2 | 370 |
 | Byte RNN dual | int8 | 27 | 5.18 | 4.5 | 179 |
 | ByT5 dual | fp32 | 1,199 | 5.56 | 1.1 | 2,451 |
-| ByT5 dual | int8 | 302 | 11.3 | 1.6 | 734 |
+| ByT5 dual | int8, PyTorch dynamic | 302 | 11.3 | 1.6 | 734 |
+| ByT5 dual | int8, bitsandbytes | 556 | 5.56 | 0.95 | 2,986 |
+| ByT5 dual | nf4, bitsandbytes | 449 | 5.58 | 0.64 | 8,935 |
 
 The byte RNN at int8 is the practical CPU choice: same CER, about 14 times faster than ByT5 per line on one thread, 27 MB. ByT5's
-int8 is 3 times faster per line on one thread but at twice the error. The RNN does not gain from more threads (its beam search is
+PyTorch int8 is 3 times faster per line on one thread but at twice the error. bitsandbytes also runs on the CPU and keeps the CER, but it
+is slower than fp32 there (it dequantises at every matrix product): use it to save memory on a GPU, not to speed up a CPU. The RNN does not gain from more threads (its beam search is
 bound by the step-by-step Python loop, not by the matrix products), ByT5 does.
+
+## What a wrong letter costs
+
+One wrong character is worth 100 / 30,240 = 0.0033 CER points (30,240 scored reference characters). `python -m transaljam letter-cost`
+splits the CER by letter ([`results/tables/letter_cost.tsv`](results/tables/letter_cost.tsv), every system, with and without
+diacritics): a letter's *cost* is the points of CER it causes when substituted or deleted, and the insertions are a row of their own.
+The costs add up to the CER (tested). The largest, for the dual ByT5 (CER 5.56):
+
+| Letter | Count | Errors | Error rate % | Cost (CER points) | Main error |
+|---|---|---|---|---|---|
+| inserted letters | | 481 | | 1.59 | a, s, i |
+| u | 1,399 | 229 | 16.4 | 0.76 | written o (183) |
+| - | 158 | 158 | 100 | 0.52 | never produced (146 deleted) |
+| a | 4,212 | 107 | 2.5 | 0.35 | deleted |
+| v | 211 | 102 | 48.3 | 0.34 | written b (92) |
+| e, y, i, o, b | | 60 to 93 each | 2.5 to 12 | 0.20 to 0.31 | e/a, i/y, o/u, b/v |
+
+Four things make up half of the error: spurious letters (29 % of the edits), `u` written `o`, `v` written `b`, and the hyphen of the
+edition, which no model produces (0.5 points for all systems but Claude, who produces 23 % of them). The rulebase pays the same
+`u`/`o` and `v`/`b` confusions much more (u: 45 % wrong, 2.07 points; v: 100 % wrong), which is what the neural models learn. With
+diacritics counted, the wrong marks cost only 0.3 points more.
 
 ## Replicate
 

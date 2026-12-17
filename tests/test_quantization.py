@@ -45,7 +45,7 @@ class CpuSpeedTableTest(unittest.TestCase):
         import csv
         with open(quantization.SPEED_TABLE, encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle, delimiter="\t"))
-        self.assertEqual(len(rows), 8)
+        self.assertEqual(len(rows), 12)
         for row in rows:
             self.assertAlmostEqual(float(row["ms_per_line"]), 1000 * float(row["seconds"]) / int(row["lines"]), delta=3)
             self.assertAlmostEqual(float(row["lines_per_s"]) / (int(row["lines"]) / float(row["seconds"])), 1, delta=0.02)   # seconds are rounded to 0.1

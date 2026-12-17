@@ -7,3 +7,7 @@ byt5-augmented-dual	fp32	16	16	823	0.0556	734.7	893	1.12	1199	AMD Ryzen 7 5800X 
 byt5-augmented-dual	fp32	1	1	50	0.0609	122.5	2451	0.41	1199	AMD Ryzen 7 5800X 8-Core Processor
 byt5-augmented-dual	int8	16	16	823	0.1127	504.7	613	1.63	302	AMD Ryzen 7 5800X 8-Core Processor
 byt5-augmented-dual	int8	1	1	50	0.0770	36.7	734	1.36	302	AMD Ryzen 7 5800X 8-Core Processor
+byt5-augmented-dual	bnb-int8	16	16	823	0.0556	870.0	1057	0.95	556	AMD Ryzen 7 5800X 8-Core Processor
+byt5-augmented-dual	bnb-int8	1	1	50	0.0604	149.3	2986	0.33	556	AMD Ryzen 7 5800X 8-Core Processor
+byt5-augmented-dual	nf4	16	16	823	0.0558	1290.9	1569	0.64	449	AMD Ryzen 7 5800X 8-Core Processor
+byt5-augmented-dual	nf4	1	1	50	0.0615	446.8	8935	0.11	449	AMD Ryzen 7 5800X 8-Core Processor
