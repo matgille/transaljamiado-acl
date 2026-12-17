@@ -85,22 +85,24 @@ the reference of the tables.
 
 ## Pretrained models
 
-The weights are not in git. They are meant to be published on the Hugging Face Hub (`scripts/hf_models.py`, dry run by default;
-the list is `experiments/models.tsv`). They are on the account `ponteineptique` (12 repositories, CC BY-NC-SA 4.0), currently **private**: make them public
-(or move them to an organisation and pass `--org`) before the paper is released.
+The weights are not in git. They are on the Hugging Face Hub, public, one repository per model family with one sub-folder per
+variant (`original` / `augmented` training data, `-dual` = Arabic + rulebase draft as input); CC BY-NC-SA 4.0.
 
-| Model | Hub | System id |
+| Repository | Variants | System ids |
 |---|---|---|
-| ByT5-small + LoRA, original / augmented | `ponteineptique/transaljamiado-byt5-original`, `…-byt5-augmented` | `byt5_original`, `byt5_augmented` |
-| ByT5-small + LoRA, dual input | `ponteineptique/transaljamiado-byt5-original-dual`, `…-byt5-augmented-dual` | `byt5_dual_original`, `byt5_dual_augmented` |
-| mT5-small + LoRA, 4 variants | `ponteineptique/transaljamiado-mt5-*` | `mt5_*` |
-| Byte RNN, 4 variants | `ponteineptique/transaljamiado-rnn-*` | `rnn_*` |
+| [`ponteineptique/transaljamiado-byt5`](https://huggingface.co/ponteineptique/transaljamiado-byt5) | ByT5-small + LoRA | `byt5_original`, `byt5_augmented`, `byt5_dual_original`, `byt5_dual_augmented` |
+| [`ponteineptique/transaljamiado-mt5`](https://huggingface.co/ponteineptique/transaljamiado-mt5) | mT5-small + LoRA | `mt5_original`, `mt5_augmented`, `mt5_dual_original`, `mt5_dual_augmented` |
+| [`ponteineptique/transaljamiado-rnn`](https://huggingface.co/ponteineptique/transaljamiado-rnn) | byte RNN (`best.pt`, `average.pt`) | `rnn_original_best`, `rnn_augmented_best`, `rnn_dual_original`, `rnn_dual_augmented` |
 
 ```bash
-pip install -e ".[hub]"
-python scripts/hf_models.py download --org ponteineptique --only byt5-augmented
-python -m transaljam seq2seq test --adapter models/byt5-augmented --out results/hypotheses/byt5_augmented.tsv
+pip install -e ".[ml,hub]"
+python scripts/hf_models.py download --org ponteineptique --only byt5-augmented-dual      # -> models/byt5-augmented-dual
+python -m transaljam seq2seq test --adapter models/byt5-augmented-dual --out results/hypotheses/byt5_dual_augmented.tsv
+python -m transaljam rnn-test --dual --weights models/rnn-augmented-dual/best.pt          # the RNN variants
 ```
+
+The local names (`byt5-augmented-dual`, ...) are those of `experiments/models.tsv`; `scripts/hf_models.py upload` is the script that
+published them.
 
 ## Citation
 

@@ -42,4 +42,4 @@ by Claude (Anthropic) in an agentic coding session (Claude Code), from the autho
 ## Not done
 
 * No full retraining was run. GPU training is not bit-reproducible; see `experiments/README.md`.
-* The venue of `CITATION.cff` is TODO. The weights were uploaded (private) to `ponteineptique` on the Hub, from the adapters of the paper: ByT5 original = `byT5_base`, augmented = `byT5_aug`; the others from the `transfer-*` folders and `RNN_*`.
+* The venue of `CITATION.cff` is TODO. The weights were uploaded (public, one repository per family with a sub-folder per variant) to `ponteineptique` on the Hub, from the adapters of the paper: ByT5 original = `byT5_base`, augmented = `byT5_aug`; the others from the `transfer-*` folders and `RNN_*`.
