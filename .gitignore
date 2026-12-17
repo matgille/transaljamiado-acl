@@ -11,3 +11,7 @@ models/
 tok_cache/
 checkpoint-*/
 .DS_Store
+
+# cluster job scripts (site-specific accounts and paths) and their logs
+variance_h100.sbatch
+log/
