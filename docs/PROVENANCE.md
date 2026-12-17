@@ -39,6 +39,12 @@ by Claude (Anthropic) in an agentic coding session (Claude Code), from the autho
   recovered exactly). The shipped hypotheses are the reference of the tables.
 * Smoke trainings of the merged CLIs (ByT5, dual mT5, byte RNN single and dual) run end to end and their models test.
 
+## Added after the rebuild
+
+Version 1.1.0 (see `CHANGELOG.md`): the models on the Hub (three repositories), `transaljam transliterate` (inference API and CLI),
+`transaljam quantization` (CER, size, GPU and CPU speed), `transaljam letter-cost`. These are new code, written by Claude in the same
+session, and are not in the authors' original repositories.
+
 ## Not done
 
 * No full retraining was run. GPU training is not bit-reproducible; see `experiments/README.md`.
