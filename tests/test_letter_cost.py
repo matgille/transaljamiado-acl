@@ -28,10 +28,10 @@ class LetterCostTest(unittest.TestCase):
 
     def test_known_values_of_the_dual_byt5(self):
         rows, total, edits = letter_cost.costs(self.report("byt5_dual_augmented"))
-        self.assertEqual((total, edits), (30082, 1525))                # the 158 hyphens at the end of the lines are not scored
+        self.assertEqual((total, edits), (30102, 1472))                # the 158 hyphens at the end of the lines are not scored
         by = {r["letter"]: r for r in rows}
-        self.assertEqual(by["u"]["most_common_error"], "o x186")             # u written o: the commonest wrong letter
-        self.assertAlmostEqual(by["(inserted)"]["cost_cer_points"], 100 * 487 / 30082, places=6)
+        self.assertEqual(by["u"]["most_common_error"], "o x187")             # u written o: the commonest wrong letter
+        self.assertAlmostEqual(by["(inserted)"]["cost_cer_points"], 100 * 460 / 30102, places=6)
         self.assertNotIn("-", by)                                           # no line-end hyphen is scored: the row is gone
 
     def test_marks_are_letters_only_with_diacritics(self):

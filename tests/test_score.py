@@ -51,19 +51,19 @@ class ResultsTableTest(unittest.TestCase):
         return next(r for r in self.rows if r[:3] == [label, purged, diacritics])
 
     def test_headline_numbers(self):
-        self.assertEqual(self.row("Rulebase")[3], "0.0845")
-        self.assertEqual(self.row("ByT5 augmented")[3], "0.0609")
-        self.assertEqual(self.row("RNN dual: Arabic + rulebase")[3], "0.0473")
-        self.assertEqual(self.row("Claude Opus 5.5")[3], "0.0504")
+        self.assertEqual(self.row("Rulebase")[3], "0.0821")
+        self.assertEqual(self.row("ByT5 augmented")[3], "0.0591")
+        self.assertEqual(self.row("RNN dual: Arabic + rulebase")[3], "0.0454")
+        self.assertEqual(self.row("Claude Opus 5.5")[3], "0.0478")
 
     def test_the_numbers_before_the_line_end_hyphens_were_left_out_are_still_reproducible(self):
-        """The paper-era scoring (hyphens at the end of a line counted): 8.93 for the rulebase, 6.57 for ByT5 augmented, 5.43 for Claude."""
+        """The earlier scoring (hyphens at the end of a line counted) stays available: 8.69 for the rulebase, 6.39 for ByT5 augmented, 5.13 for Claude on the revised ground truth (8.93, 6.57, 5.43 on the first one)."""
         from transaljam import metrics
         pairs = read_tsv(paths.GROUND_TRUTH)
         refs = [t for _, t in pairs]
         systems = {s["id"]: s for s in score.read_systems()}
         with metrics.line_end_hyphens_kept():
-            for system_id, expected in (("rulebase", "0.0893"), ("byt5_augmented", "0.0657"), ("claude_opus_5_5", "0.0543")):
+            for system_id, expected in (("rulebase", "0.0869"), ("byt5_augmented", "0.0639"), ("claude_opus_5_5", "0.0513")):
                 hyps = score.system_hypotheses(systems[system_id], False, pairs)
                 self.assertEqual(f"{score.score(hyps, refs)['cer']:.4f}", expected, system_id)
 

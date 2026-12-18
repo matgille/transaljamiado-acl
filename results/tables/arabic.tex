@@ -7,18 +7,18 @@
 Model & CER$\downarrow$ & Aljamiado$\downarrow$ & Arabic$\downarrow$ & $\Delta\downarrow$ \\
 \midrule
 \multicolumn{5}{l}{\textit{Rule-based (no training)}} \\
-Rulebase & 7.6 & 7.7 & 13.9 & \textbf{+6.2} \\
+Rulebase & 7.4 & 7.5 & 13.2 & \textbf{+5.7} \\
 \midrule
 \multicolumn{5}{l}{\textit{Non-augmented data}} \\
-ByT5 base & 7.3 & 9.2 & 37.1 & +27.9 \\
+ByT5 base & 7.2 & 9.2 & 36.7 & +27.5 \\
 \midrule
 \multicolumn{5}{l}{\textit{Augmented data}} \\
-ByT5 augmented & 4.5 & 6.0 & 14.1 & +8.1 \\
-ByT5 dual input: Arabic + rulebase & 3.9 & 4.5 & 11.8 & +7.3 \\
-RNN dual: Arabic + rulebase & \textbf{3.7} & \textbf{4.3} & \textbf{10.6} & +6.3 \\
+ByT5 augmented & 4.4 & 5.9 & 13.5 & +7.7 \\
+ByT5 dual input: Arabic + rulebase & 3.7 & 4.4 & 11.3 & +6.9 \\
+RNN dual: Arabic + rulebase & \textbf{3.5} & 4.2 & \textbf{10.1} & +5.9 \\
 \midrule
 \multicolumn{5}{l}{\textit{Prompt with examples}} \\
-Claude Opus 5.5 & 3.8 & \textbf{4.3} & 12.1 & +7.8 \\
+Claude Opus 5.5 & 3.7 & \textbf{4.1} & 11.3 & +7.2 \\
 \bottomrule
 \end{tabular}
 \caption{CER (\%) on the out-of-domain test set. Lines without Arabic have no quoted passage; on the lines with Arabic, ``Aljamiado'' scores the text outside the passages (between asterisks) and ``Arabic'' the passages only; $\Delta$ is Arabic minus Aljamiado, in points, on the same lines. Bold: best of the column; $\downarrow$: lower is better.}

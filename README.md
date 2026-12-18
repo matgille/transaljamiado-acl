@@ -31,18 +31,18 @@ diacritics, with the purged variants, and the Arabic-passages report: [`results/
 
 | System | Training data | CER | WER |
 |---|---|---|---|
-| Rulebase (no learning) | | 8.5 | 81.7 |
-| ByT5 | original | 11.7 | 49.0 |
-| ByT5 | augmented | 6.1 | 37.7 |
-| ByT5, dual input (Arabic + rulebase) | augmented | 5.1 | 37.7 |
-| mT5 | augmented | 15.9 | 48.9 |
-| mT5, dual input | augmented | 13.1 | 51.7 |
-| Byte RNN (25.8 M parameters) | original | 11.8 | 49.8 |
-| Byte RNN | augmented | 5.7 | 37.1 |
-| Byte RNN, dual input | augmented | **4.7** | **34.6** |
-| Claude Opus 5.5, 39 examples in the prompt | none | 5.0 | **18.9** |
-| Mistral Large 3, same prompt | none | 38.8 | 86.3 |
-| Qwen4 35B-A3B (local), same prompt | none | 51.5 | 86.7 |
+| Rulebase (no learning) | | 8.2 | 81.6 |
+| ByT5 | original | 11.5 | 48.7 |
+| ByT5 | augmented | 5.9 | 37.3 |
+| ByT5, dual input (Arabic + rulebase) | augmented | 4.9 | 37.2 |
+| mT5 | augmented | 15.8 | 48.7 |
+| mT5, dual input | augmented | 13.0 | 51.5 |
+| Byte RNN (25.8 M parameters) | original | 11.7 | 49.5 |
+| Byte RNN | augmented | 5.6 | 36.8 |
+| Byte RNN, dual input | augmented | **4.5** | **34.3** |
+| Claude Opus 5.5, 39 examples in the prompt | none | 4.8 | **18.5** |
+| Mistral Large 3, same prompt | none | 38.7 | 86.4 |
+| Qwen4 35B-A3B (local), same prompt | none | 51.4 | 86.7 |
 
 ## Repository map
 
@@ -93,12 +93,12 @@ CER of the two dual-input models at lower precision, same 823 test lines and bea
 
 | Model | Precision | CER % | WER % | Size (MB) |
 |---|---|---|---|---|
-| ByT5 dual | fp32 | 5.07 | 37.7 | 1,199 |
-| ByT5 dual | int8, bitsandbytes (GPU) | 5.03 | 37.5 | 556 |
-| ByT5 dual | nf4, bitsandbytes (GPU) | 5.08 | 37.2 | 449 |
-| ByT5 dual | int8, dynamic PyTorch (CPU) | 10.5 | 54.5 | 302 |
-| Byte RNN dual | fp32 | 4.72 | 34.6 | 103 |
-| Byte RNN dual | int8, dynamic PyTorch (CPU) | 4.68 | 34.6 | 27 |
+| ByT5 dual | fp32 | 4.89 | 37.2 | 1,199 |
+| ByT5 dual | int8, bitsandbytes (GPU) | 4.85 | 37.0 | 556 |
+| ByT5 dual | nf4, bitsandbytes (GPU) | 4.91 | 36.8 | 449 |
+| ByT5 dual | int8, dynamic PyTorch (CPU) | 10.4 | 54.2 | 302 |
+| Byte RNN dual | fp32 | 4.54 | 34.2 | 103 |
+| Byte RNN dual | int8, dynamic PyTorch (CPU) | 4.49 | 34.2 | 27 |
 
 The byte RNN loses nothing at int8 and is 4 times smaller. ByT5 keeps its accuracy with the bitsandbytes int8 and nf4 (nf4 halves the
 size less than 4-bit would suggest: the embeddings and the LoRA stay in 16 bits), but the plain dynamic int8 of PyTorch doubles its
@@ -113,12 +113,12 @@ Measured on an AMD Ryzen 7 5800X (8 cores, 16 threads), no GPU, beam 5 (`python 
 
 | Model | Precision | Size (MB) | CER % (823 lines) | Throughput (lines/s) | Latency (ms/line) |
 |---|---|---|---|---|---|
-| Byte RNN dual | fp32 | 103 | 4.72 | 3.2 | 370 |
-| Byte RNN dual | int8 | 27 | 4.68 | 4.5 | 179 |
-| ByT5 dual | fp32 | 1,199 | 5.07 | 1.1 | 2,451 |
-| ByT5 dual | int8, PyTorch dynamic | 302 | 10.5 | 1.6 | 734 |
-| ByT5 dual | int8, bitsandbytes | 556 | 5.03 | 0.95 | 2,986 |
-| ByT5 dual | nf4, bitsandbytes | 449 | 5.08 | 0.64 | 8,935 |
+| Byte RNN dual | fp32 | 103 | 4.54 | 3.2 | 370 |
+| Byte RNN dual | int8 | 27 | 4.49 | 4.5 | 179 |
+| ByT5 dual | fp32 | 1,199 | 4.89 | 1.1 | 2,451 |
+| ByT5 dual | int8, PyTorch dynamic | 302 | 10.4 | 1.6 | 734 |
+| ByT5 dual | int8, bitsandbytes | 556 | 4.85 | 0.95 | 2,986 |
+| ByT5 dual | nf4, bitsandbytes | 449 | 4.91 | 0.64 | 8,935 |
 
 The byte RNN at int8 is the practical CPU choice: same CER, about 14 times faster than ByT5 per line on one thread, 27 MB. ByT5's
 PyTorch int8 is 3 times faster per line on one thread but at twice the error. bitsandbytes also runs on the CPU and keeps the CER, but it
@@ -127,21 +127,21 @@ bound by the step-by-step Python loop, not by the matrix products), ByT5 does.
 
 ## What a wrong letter costs
 
-One wrong character is worth 100 / 30,082 = 0.0033 CER points (30,082 scored reference characters). `python -m transaljam letter-cost`
+One wrong character is worth 100 / 30,102 = 0.0033 CER points (30,102 scored reference characters). `python -m transaljam letter-cost`
 splits the CER by letter ([`results/tables/letter_cost.tsv`](results/tables/letter_cost.tsv), every system, with and without
 diacritics): a letter's *cost* is the points of CER it causes when substituted or deleted, and the insertions are a row of their own.
 The costs add up to the CER (tested). The hyphens at the end of a line (158 in the test set: a word broken over two lines) are not scored, in the
-reference or in the output; they used to cost every system but Claude 0.5 points of CER. The largest costs, for the dual ByT5 (CER 5.07):
+reference or in the output; they used to cost every system but Claude 0.5 points of CER. The largest costs, for the dual ByT5 (CER 4.89):
 
 | Letter | Count | Errors | Error rate % | Cost (CER points) | Main error |
 |---|---|---|---|---|---|
-| inserted letters | | 487 | | 1.62 | a, s, i |
-| u | 1,399 | 229 | 16.4 | 0.76 | written o (186) |
-| a | 4,212 | 106 | 2.5 | 0.35 | deleted |
-| v | 211 | 102 | 48.3 | 0.34 | written b (92) |
-| e, y, i, o, b | | 60 to 91 each | 2.4 to 11.6 | 0.20 to 0.30 | e/a, i/y, o/u, b/v |
+| inserted letters | | 460 | | 1.53 | a, s, e |
+| u | 1,397 | 228 | 16.3 | 0.76 | written o (187) |
+| a | 4,218 | 104 | 2.5 | 0.35 | deleted |
+| v | 204 | 98 | 48.0 | 0.33 | written b (88) |
+| e, y, i, o, b | | 62 to 88 each | 2.3 to 11.9 | 0.21 to 0.29 | e/a, i/y, o/u, b/v |
 
-Three things make up more than half of the edits: spurious letters (32 %), `u` written `o` (15 %) and `v` written `b` (7 %). The rulebase
+Three things make up more than half of the edits: spurious letters (31 %), `u` written `o` (15 %) and `v` written `b` (7 %). The rulebase
 pays the same `u`/`o` and `v`/`b` confusions much more (u: 45 % wrong, 2.08 points; v: 100 % wrong), which is what the neural models learn. With
 diacritics counted, the wrong marks cost only 0.3 points more.
 
