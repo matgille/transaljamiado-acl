@@ -24,9 +24,13 @@ from .lora import read_pairs
 URL = "https://api.mistral.ai/v1/chat/completions"
 
 
-def call(system: str, user: str, model: str, max_tokens: int, reasoning: bool = False, retries: int = 5) -> dict:
-    extra = {"reasoning_effort": "high"} if reasoning else {}
-    body = json.dumps({**extra, "model": model, "temperature": 0, "random_seed": 0, "max_tokens": max_tokens,
+def call(system: str, user: str, model: str, max_tokens: int, effort: str = "", retries: int = 5) -> dict:
+    # reasoning models (mistral-5-*, magistral-*) refuse a fixed temperature: it is set by reasoning_effort.
+    # effort "" -> temperature 0 (classic models); "none" -> neither is sent (the model's own default, no thinking asked);
+    # "low" | "high" | "max" -> reasoning_effort
+    extra = {"temperature": 0} if not effort else {} if effort == "none" else {"reasoning_effort": effort}
+    limit = {"max_tokens": max_tokens} if max_tokens > 0 else {}      # --max-tokens 0: no limit is sent
+    body = json.dumps({**extra, **limit, "model": model, "random_seed": 0,
                        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}).encode()
     request = urllib.request.Request(URL, body, {"Authorization": "Bearer " + os.environ["MISTRAL_API_KEY"],
                                                  "Content-Type": "application/json", "Accept": "application/json"})
@@ -44,12 +48,12 @@ def call(system: str, user: str, model: str, max_tokens: int, reasoning: bool = 
 
 def run_batch(k: int, lines: list, system: str, a) -> list:
     user = REPLY.format(n=len(lines), lines="\n".join(f"{i + 1}\t{s}" for i, s in enumerate(lines)))
-    key = hashlib.sha1((system + "\0" + user + "\0" + a.model + ("reasoning" if a.reasoning else "")).encode()).hexdigest()[:12]
+    key = hashlib.sha1((system + "\0" + user + "\0" + a.model + a.effort).encode()).hexdigest()[:12]
     path = Path(a.cache) / f"batch{k:03d}_{key}.json"
     if path.exists():
         reply = json.loads(path.read_text(encoding="utf-8"))
     else:
-        reply = call(system, user, a.model, a.max_tokens, a.reasoning)
+        reply = call(system, user, a.model, a.max_tokens, a.effort)
         path.write_text(json.dumps(reply, ensure_ascii=False), encoding="utf-8")
     content = reply["choices"][0]["message"]["content"]
     if isinstance(content, list):                  # thinking models: chunks of type "thinking" then "text"
@@ -69,11 +73,15 @@ def main() -> None:
     p.add_argument("--batch", type=int, default=20)
     p.add_argument("--model", default="mistral-large-2512")
     p.add_argument("--workers", type=int, default=3)
-    p.add_argument("--max-tokens", type=int, default=16000, help="thinking models need room for the reasoning")
-    p.add_argument("--reasoning", action="store_true", help="reasoning_effort=high (thinking: mistral-medium-*, mistral-small-*, magistral-*)")
+    p.add_argument("--max-tokens", type=int, default=16000, help="thinking models need room for the reasoning; 0 sends no limit")
+    p.add_argument("--effort", default="", choices=["", "none", "low", "high", "max"],
+                   help="reasoning models (mistral-5-*, mistral-medium-*, mistral-small-*, magistral-*): reasoning_effort; "
+                        "'none' sends no setting; default '' = temperature 0 for classic models")
+    p.add_argument("--reasoning", action="store_true", help="same as --effort high (kept for the earlier command lines)")
     p.add_argument("--cache", default="results/llm_cache_mistral")
     p.add_argument("--out", required=True)
     a = p.parse_args()
+    a.effort = a.effort or ("high" if a.reasoning else "")
     Path(a.cache).mkdir(parents=True, exist_ok=True)
     pairs = read_pairs(a.set, a.header)[: a.limit]
     system = build_system(read_dev())
