@@ -42,7 +42,7 @@ diacritics, with the purged variants, and the Arabic-passages report: [`results/
 | Byte RNN, dual input | augmented | **4.5** | **34.3** |
 | Claude Opus 5.5, 39 examples in the prompt | none | 4.8 | **18.5** |
 | Mistral Large 3, same prompt | none | 38.7 | 86.4 |
-| Qwen4 35B-A3B (local), same prompt | none | 51.4 | 86.7 |
+| Qwen4 35B-A3B (local), same prompt | none | 50.7 | 86.1 |
 
 ## Repository map
 

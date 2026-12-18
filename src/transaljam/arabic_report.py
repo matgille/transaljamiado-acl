@@ -12,6 +12,11 @@ spaces or apostrophes; the ``*`` themselves are dropped):
     python -m transaljam arabic-report                      # the systems of the paper table
     python -m transaljam arabic-report --out results/tables/arabic_report.tsv --latex results/tables/arabic.tex
     python -m transaljam arabic-report --system byt5_augmented --system claude_opus_5_5
+
+With ``--runs DIR`` (the directory of ``<system id>__seed<k>.tsv`` of ``transaljam variance``) the table is the mean and the standard
+deviation over the seeds of every system of ``results/systems.tsv`` (the rule-based and prompted systems are single runs):
+
+    python -m transaljam arabic-report --runs DIR [--runs-only] --out arabic_variance.tsv --latex arabic_variance.tex
 """
 import argparse
 import sys
@@ -103,12 +108,104 @@ def latex(entries):
     return "\n".join(lines) + "\n"
 
 
+NAMES = ["no_arabic", "with_arabic", "arabic_only", "rest_of_arabic_lines", "dev_with_minus_no", "ratio_with_over_no",
+         "arabic_minus_no", "rest_minus_no", "arabic_minus_rest"]
+
+
+def over_seeds(runs_dir, with_paper_run=True):
+    """[(system, [numbers of each seed], seeds)] for every system of the paper: the seeds of ``runs_dir`` (plus the paper's run);
+    a system without seeds (the rulebase, the prompted LLMs) is its one shipped run.  A trained system with no file is left out."""
+    from .score import read_hypotheses
+    from .variance import collect
+    pairs = read_tsv(paths.GROUND_TRUTH)
+    refs = [t for _, t in pairs]
+    found, _ = collect(runs_dir, with_paper_run)
+    out = []
+    for s in read_systems():
+        if s["paper"] != "yes":
+            continue
+        if s["id"] in found:
+            seeds = sorted(found[s["id"]])
+            runs = [report(read_hypotheses(found[s["id"]][k], len(refs)), refs)[0] for k in seeds]
+        elif s["group"] in ("baseline", "zero-shot"):
+            seeds, runs = [], [report(system_hypotheses(s, False, pairs), refs)[0]]
+        else:
+            continue
+        out.append((s, runs, seeds))
+    return out
+
+
+def stats(runs):
+    """(mean, std) of every number over the runs; the std (sample) is empty below 3 runs."""
+    import statistics
+    cols = list(zip(*runs))
+    return [statistics.mean(c) for c in cols], [statistics.stdev(c) if len(c) > 2 else None for c in cols]
+
+
+def variance_table(entries):
+    header = ["system", "label", "runs", "seeds"] + [f"{n}_{k}" for n in NAMES for k in ("mean", "std")]
+    rows = [header]
+    for s, runs, seeds in entries:
+        mean, std = stats(runs)
+        cells = []
+        for m, d, name in zip(mean, std, NAMES):
+            fmt = (lambda x: f"{x:.2f}") if name == "ratio_with_over_no" else (lambda x: f"{100 * x:.2f}")
+            cells += [fmt(m), "" if d is None else fmt(d)]
+        rows.append([s["id"], s["label"], str(len(runs)), " ".join(map(str, seeds))] + cells)
+    return rows
+
+
+def variance_latex(entries):
+    """The appendix table: every system of the paper, mean and standard deviation over the seeds (no deviation for a single run)."""
+    cols = [0, 3, 2, 8]
+
+    def cell(mean, std, c):
+        text = f"{100 * mean[c]:+.1f}" if c == 8 else f"{100 * mean[c]:.1f}"
+        return text if std[c] is None else rf"{text}\pmstd{{{100 * std[c]:.1f}}}"
+
+    lines = [r"\begin{table}[t]", r"\centering\small", r"\begin{tabular}{lrrrr}", r"\toprule",
+             r" & \multicolumn{1}{c}{No Arabic} & \multicolumn{3}{c}{Lines with Arabic} \\",
+             r"\cmidrule(lr){2-2}\cmidrule(lr){3-5}",
+             r"Model & CER$\downarrow$ & Aljamiado$\downarrow$ & Arabic$\downarrow$ & $\Delta\downarrow$ \\"]
+    for group, title in GROUPS:
+        members = [e for e in entries if e[0]["group"] == group]
+        if not members:
+            continue
+        lines += [r"\midrule", rf"\multicolumn{{5}}{{l}}{{\textit{{{title}}}}} \\"]
+        for s, runs, _ in members:
+            mean, std = stats(runs)
+            lines.append(f"{s['label']} & " + " & ".join(cell(mean, std, c) for c in cols) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}",
+              r"\caption{CER (\%) on the out-of-domain test set as in Table~\ref{tab:arabic}, mean $\pm$ standard deviation over the seeds "
+              r"of each trained model (no deviation for the rule-based and prompted systems: a single run). $\downarrow$: lower is better.}",
+              r"\label{tab:arabic-variance}", r"\end{table}"]
+    return "\n".join(lines) + "\n"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--system", action="append", help="id of a system of results/systems.tsv (repeatable; default: the paper table)")
     ap.add_argument("--out", help="write the table (TSV)")
     ap.add_argument("--latex", help="write the booktabs table of the paper")
+    ap.add_argument("--runs", help="directory of <system id>__seed<k>.tsv: mean and std over the seeds, every system of the paper")
+    ap.add_argument("--runs-only", action="store_true", help="with --runs: the paper's run is the file of the directory too, not results/hypotheses")
     a = ap.parse_args(argv)
+    if a.runs:
+        entries = over_seeds(a.runs, not a.runs_only)
+        table = variance_table(entries)
+        show = ["label", "runs", "no_arabic_mean", "no_arabic_std", "rest_of_arabic_lines_mean", "rest_of_arabic_lines_std",
+                "arabic_only_mean", "arabic_only_std", "arabic_minus_rest_mean", "arabic_minus_rest_std"]
+        idx = [table[0].index(c) for c in show]
+        view = [[r[i] for i in idx] for r in table]
+        view[0] = ["system", "runs", "no Arabic", "std", "aljamiado", "std", "Arabic", "std", "A-aljam.", "std"]
+        width = [max(len(x[c]) for x in view) for c in range(len(show))]
+        for row in view:
+            print("  ".join(x.ljust(width[c]) if c == 0 else x.rjust(width[c]) for c, x in enumerate(row)))
+        if a.out:
+            Path(a.out).write_text("\n".join("\t".join(r) for r in table) + "\n", encoding="utf-8")
+        if a.latex:
+            Path(a.latex).write_text(variance_latex(entries), encoding="utf-8")
+        return 0
     pairs = read_tsv(paths.GROUND_TRUTH)
     refs = [t for _, t in pairs]
     by_id = {s["id"]: s for s in read_systems()}
