@@ -28,7 +28,7 @@ def read_systems(path=paths.SYSTEMS):
 
 def read_hypotheses(path, n):
     """The hypotheses of a ``line<TAB>latin`` file, one per reference line (a missing line is an empty hypothesis)."""
-    with open(path, encoding="utf-8") as handle:
+    with open(path, encoding="utf-8", newline="\n") as handle:                  # only \n ends a line: a stray \r is part of the text
         rows = [line.rstrip("\n").split("\t", 1) for line in handle][1:]
     found = {int(r[0]): (r[1] if len(r) > 1 else "") for r in rows}
     if len(found) != n:

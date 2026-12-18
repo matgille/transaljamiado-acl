@@ -6,8 +6,9 @@ def has_arabic(text):
 
 
 def one_line(text):
-    """A model output on one TSV cell: line breaks and tabs become spaces (a generated text can contain them)."""
-    return " ".join(text.replace("\t", " ").split("\n"))
+    """A model output on one TSV cell: tabs and every kind of line break (\\n, \\r, \\x0b, \\x1c, \\x85, U+2028 ...) become spaces
+    (a generated text can contain them, an untrained byte model often does)."""
+    return " ".join(text.replace("\t", " ").splitlines() or [""])
 
 
 def read_tsv(path):
