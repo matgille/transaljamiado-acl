@@ -77,9 +77,9 @@ def main(argv=None):
         print(f"no {a.runs}/<system id>__seed<k>.tsv yet")
         return
     cell = lambda r, k: f"{r[k + '_mean']:>7s} {r[k + '_std'] or '-':>5s}"
-    print(f"{'system':32s}{'runs':>5s}{'CER mean':>8s}{'std':>6s}{'min':>7s}{'max':>7s}  {'CER+diac':>8s}{'std':>6s}  {'WER':>7s}{'std':>6s}  {'SER':>7s}{'std':>6s}")
+    print(f"{'system':32s}{'runs':>5s}{'CER mean':>10s}{'std':>6s}{'min':>7s}{'max':>7s}  {'CER+diac':>8s}{'std':>6s}  {'WER':>7s}{'std':>6s}  {'SER':>7s}{'std':>6s}")
     for r in rows:
-        print(f"{r['label'][:31]:32s}{r['runs']:>5}{r['cer_mean']:>8s}{r['cer_std'] or '-':>6s}{r['cer_min']:>7s}{r['cer_max']:>7s}  "
+        print(f"{r['label'][:31]:32s}{r['runs']:>5}{r['cer_mean']:>10s}{r['cer_std'] or '-':>6s}{r['cer_min']:>7s}{r['cer_max']:>7s}  "
               f"{cell(r, 'cer_diac')}  {cell(r, 'wer')}  {cell(r, 'ser')}")
     if a.out:
         with open(a.out, "w", encoding="utf-8", newline="") as handle:
