@@ -29,8 +29,14 @@ class VarianceTest(unittest.TestCase):
             shutil.copy(paths.HYPOTHESES / "byt5_dual_augmented.tsv", self.dir / f"byt5_dual_augmented__seed{seed}.tsv")
         (row,) = variance.summarise(self.dir)
         self.assertEqual((row["runs"], row["seeds"]), (3, "1 2 42"))
-        self.assertEqual(row["cer_mean"], "5.56")                        # the table's CER
+        self.assertEqual(row["cer_mean"], "5.07")                        # the table's CER
         self.assertEqual(float(row["cer_std"]), 0.0)
+        self.assertEqual(float(row["cer_diac_std"]), 0.0)                # the spread of the CER with diacritics and of the SER too
+        self.assertEqual(float(row["ser_std"]), 0.0)
+        self.assertGreater(float(row["cer_diac_mean"]), float(row["cer_mean"]))
+        self.assertEqual(row["ser_mean"], "19.66")                       # the table's SER of the dual ByT5
+        for column in ("cer_diac_mean", "cer_diac_std", "ser_mean", "ser_std"):
+            self.assertIn(column, variance.COLUMNS)
 
     def test_two_runs_give_no_std(self):
         # seed 42 is the paper's seed number for a system without extra runs of its own: the file given as seed 42 stands in for it

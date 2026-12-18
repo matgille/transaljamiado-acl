@@ -4,7 +4,8 @@
 
 ``DIR`` holds the hypotheses of the extra runs, ``<system id>__seed<k>.tsv`` (written by ``variance_h100.sbatch``).  The paper's own run of the
 same model (``results/hypotheses/``, seed 42 for ByT5 / mT5, seed 0 for the byte RNN) is the first seed.  The standard deviation is the
-sample one (n - 1); with two or fewer runs it is not given.  CER and WER are those of the results table (no diacritics).
+sample one (n - 1); with two or fewer runs it is not given.  CER, WER and SER are those of the results table (no diacritics); ``cer_diac`` is the
+CER with the diacritics kept.
 """
 import argparse
 import csv
@@ -16,7 +17,8 @@ from . import paths
 from .data import read_tsv
 from .score import read_hypotheses, read_systems, score
 
-COLUMNS = ["system", "label", "runs", "seeds", "cer_mean", "cer_std", "cer_min", "cer_max", "wer_mean", "wer_std"]
+COLUMNS = ["system", "label", "runs", "seeds", "cer_mean", "cer_std", "cer_min", "cer_max", "cer_diac_mean", "cer_diac_std",
+           "wer_mean", "wer_std", "ser_mean", "ser_std"]
 
 
 def paper_seed(system_id):
@@ -43,15 +45,20 @@ def summarise(runs_dir):
     found, systems = collect(runs_dir)
     rows = []
     for system_id, seeds in found.items():
-        cers, wers = [], []
+        cers, wers, sers, marked = [], [], [], []
         for seed in sorted(seeds):
-            report = score(read_hypotheses(seeds[seed], len(refs)), refs)
+            hypotheses = read_hypotheses(seeds[seed], len(refs))
+            report = score(hypotheses, refs)
             cers.append(100 * report["cer"])
             wers.append(100 * report["wer"])
+            sers.append(100 * report["ser"])
+            marked.append(100 * score(hypotheses, refs, diacritics=True)["cer"])
         spread = (lambda x: f"{statistics.stdev(x):.2f}") if len(cers) > 2 else (lambda x: "")
         rows.append({"system": system_id, "label": systems[system_id]["label"], "runs": len(cers), "seeds": " ".join(map(str, sorted(seeds))),
                      "cer_mean": f"{statistics.mean(cers):.2f}", "cer_std": spread(cers), "cer_min": f"{min(cers):.2f}", "cer_max": f"{max(cers):.2f}",
-                     "wer_mean": f"{statistics.mean(wers):.2f}", "wer_std": spread(wers)})
+                     "cer_diac_mean": f"{statistics.mean(marked):.2f}", "cer_diac_std": spread(marked),
+                     "wer_mean": f"{statistics.mean(wers):.2f}", "wer_std": spread(wers),
+                     "ser_mean": f"{statistics.mean(sers):.2f}", "ser_std": spread(sers)})
     order = [s["id"] for s in read_systems()]
     return sorted(rows, key=lambda r: order.index(r["system"]))
 
@@ -65,9 +72,11 @@ def main(argv=None):
     if not rows:
         print(f"no {a.runs}/<system id>__seed<k>.tsv yet")
         return
-    print(f"{'system':32s}{'runs':>5s}{'CER mean':>10s}{'std':>7s}{'min':>7s}{'max':>7s}{'WER mean':>10s}{'std':>7s}")
+    cell = lambda r, k: f"{r[k + '_mean']:>7s} {r[k + '_std'] or '-':>5s}"
+    print(f"{'system':32s}{'runs':>5s}{'CER mean':>8s}{'std':>6s}{'min':>7s}{'max':>7s}  {'CER+diac':>8s}{'std':>6s}  {'WER':>7s}{'std':>6s}  {'SER':>7s}{'std':>6s}")
     for r in rows:
-        print(f"{r['label'][:31]:32s}{r['runs']:>5}{r['cer_mean']:>10s}{r['cer_std'] or '-':>7s}{r['cer_min']:>7s}{r['cer_max']:>7s}{r['wer_mean']:>10s}{r['wer_std'] or '-':>7s}")
+        print(f"{r['label'][:31]:32s}{r['runs']:>5}{r['cer_mean']:>8s}{r['cer_std'] or '-':>6s}{r['cer_min']:>7s}{r['cer_max']:>7s}  "
+              f"{cell(r, 'cer_diac')}  {cell(r, 'wer')}  {cell(r, 'ser')}")
     if a.out:
         with open(a.out, "w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, COLUMNS, delimiter="\t", lineterminator="\n")

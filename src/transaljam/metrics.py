@@ -1,7 +1,9 @@
 """Character error rate used as the dev metric (standard library only).
 
 Both strings are lower-cased, put in NFD, stripped of every combining mark (harakat, macrons, dots, cedillas,
-accents) and of apostrophes and spaces, then compared with the Levenshtein distance.  Latin that the edition
+accents) and of apostrophes and spaces, then compared with the Levenshtein distance.  The hyphens at the end of a line (a word broken
+over two lines) are not scored, in the reference or in the hypothesis (``strip_line_end``; ``line_end_hyphens_kept()`` restores the
+earlier scoring).  Latin that the edition
 quotes from Arabic between ``*`` is not scored (``masked_edits``): the alignment is computed on the whole
 line and only the edits that touch a reference character outside ``*...*`` count.
 """
@@ -9,8 +11,10 @@ import contextlib
 import unicodedata as ud
 
 DROPPED = set("'’")
+LINE_END_HYPHENS = "-‐‑"          # hyphen-minus, U+2010, U+2011
 
 _KEEP_MARKS = False
+_KEEP_HYPHENS = False
 
 
 def combining(char):
@@ -27,6 +31,26 @@ def marks_kept():
         yield
     finally:
         _KEEP_MARKS = previous
+
+
+@contextlib.contextmanager
+def line_end_hyphens_kept():
+    """Score as before the rule on line-end hyphens: ``with line_end_hyphens_kept(): detailed_report(pairs)``."""
+    global _KEEP_HYPHENS
+    previous, _KEEP_HYPHENS = _KEEP_HYPHENS, True
+    try:
+        yield
+    finally:
+        _KEEP_HYPHENS = previous
+
+
+def strip_line_end(text, flags):
+    """``text`` and ``flags`` without the hyphens (and the spaces around them) at the end of the line: a word broken over two
+    lines is not scored.  Hyphens inside the line are kept."""
+    end = len(text)
+    while not _KEEP_HYPHENS and end and (text[end - 1] in LINE_END_HYPHENS or text[end - 1].isspace()):
+        end -= 1
+    return text[:end], flags[:end]
 
 
 def arabic_flags(text):
@@ -48,6 +72,7 @@ def prepare(text, flags=None):
     """(characters, flags) of the text as compared: lower, NFD, no marks / spaces / apostrophes / ``*``."""
     text = text.lower()
     flags = flags if flags is not None else [False] * len(text)
+    text, flags = strip_line_end(text, flags)
     chars, masked = [], []
     for char, flag in zip(text, flags):
         if char == "*":
@@ -143,6 +168,7 @@ def prepare_spaced(text, flags=None):
     """Like ``prepare`` but word boundaries are kept: one space between words (characters, flags)."""
     text = text.lower()
     flags = flags if flags is not None else [False] * len(text)
+    text, flags = strip_line_end(text, flags)
     chars, masked = [], []
     for char, flag in zip(text, flags):
         if char == "*":

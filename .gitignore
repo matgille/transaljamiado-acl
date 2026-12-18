@@ -17,3 +17,4 @@ variance_h100.sbatch
 log/
 data/ablation/
 ablation_rnn_h100.sbatch
+retest_h100.sbatch

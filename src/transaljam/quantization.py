@@ -138,6 +138,21 @@ def rescore(a):
         row.update(rates(read_hypotheses(HYPOTHESES / f"{row['model']}__{row['precision']}.tsv", len(references)), references))
     write_table(rows)
     print(f"rescored {len(rows)} rows of {TABLE}")
+    # the CPU speed runs keep no hypotheses: their CER is that of the hypotheses of the same model and precision above (the CPU and the GPU
+    # runs agreed to within 0.005 of CER when both were measured)
+    with open(SPEED_TABLE, encoding="utf-8", newline="") as handle:
+        speed = list(csv.DictReader(handle, delimiter="\t"))
+    done = 0
+    for row in speed:
+        path = HYPOTHESES / f"{row['model']}__{row['precision']}.tsv"
+        if path.exists():
+            row["cer"] = rates(read_hypotheses(path, len(references)), references)["cer"]
+            done += 1
+    with open(SPEED_TABLE, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, SPEED_COLUMNS, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(speed)
+    print(f"rescored the CER of {done} of {len(speed)} rows of {SPEED_TABLE} from the hypotheses of the same model and precision")
 
 
 def main(argv=None):

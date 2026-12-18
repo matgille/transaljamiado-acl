@@ -19,7 +19,7 @@ from . import paths
 from .data import read_tsv
 from .score import read_hypotheses, score
 
-COLUMNS = ["set", "series", "change", "seeds", "cer", "cer_std", "wer", "cer_diacritics", "delta"]
+COLUMNS = ["set", "series", "change", "seeds", "cer", "cer_std", "wer", "ser", "cer_diacritics", "cer_diacritics_std", "delta"]
 FULL = "add-09-bare"
 
 
@@ -48,17 +48,20 @@ def summarise(runs_dir) -> list:
     for name in sets.series("all"):
         if name not in found:
             continue
-        cers, wers, marked = [], [], []
+        cers, wers, sers, marked = [], [], [], []
         for seed in sorted(found[name]):
             hyps = read_hypotheses(found[name][seed], len(refs))
             report, with_marks = score(hyps, refs), score(hyps, refs, diacritics=True)
             cers.append(100 * report["cer"])
             wers.append(100 * report["wer"])
+            sers.append(100 * report["ser"])
             marked.append(100 * with_marks["cer"])
         cer_of[name] = statistics.mean(cers)
         rows.append({"set": name, "series": name.split("-")[0], "change": change_of(name), "seeds": " ".join(map(str, sorted(found[name]))),
                      "cer": f"{cer_of[name]:.2f}", "cer_std": f"{statistics.stdev(cers):.2f}" if len(cers) > 1 else "",
-                     "wer": f"{statistics.mean(wers):.2f}", "cer_diacritics": f"{statistics.mean(marked):.2f}", "delta": ""})
+                     "wer": f"{statistics.mean(wers):.2f}", "ser": f"{statistics.mean(sers):.2f}",
+                     "cer_diacritics": f"{statistics.mean(marked):.2f}",
+                     "cer_diacritics_std": f"{statistics.stdev(marked):.2f}" if len(marked) > 1 else "", "delta": ""})
     order = list(sets.series("all"))
     for row in rows:
         name = row["set"]
@@ -75,11 +78,11 @@ def summarise(runs_dir) -> list:
 def write_latex(rows, path) -> None:
     lines = []
     for series, caption in (("add", "cumulative"), ("drop", "leave one out")):
-        lines += ["\\begin{tabular}{llrrrr}", "\\toprule", f"Set ({caption}) & Change & CER & $\\Delta$ & WER & CER (diacr.) \\\\", "\\midrule"]
+        lines += ["\\begin{tabular}{llrrrrr}", "\\toprule", f"Set ({caption}) & Change & CER & $\\Delta$ & WER & SER & CER (diacr.) \\\\", "\\midrule"]
         for row in rows:
             if row["series"] == series:
                 cer = row["cer"] + (f" $\\pm$ {row['cer_std']}" if row["cer_std"] else "")
-                lines.append(f"{row['set'].replace('_', '-')} & {row['change']} & {cer} & {row['delta'] or '--'} & {row['wer']} & {row['cer_diacritics']} \\\\")
+                lines.append(f"{row['set'].replace('_', '-')} & {row['change']} & {cer} & {row['delta'] or '--'} & {row['wer']} & {row['ser']} & {row['cer_diacritics']} \\\\")
         lines += ["\\bottomrule", "\\end{tabular}", ""]
     Path(path).write_text("\n".join(lines), encoding="utf-8")
 
@@ -96,9 +99,9 @@ def main(argv=None) -> None:
         print(f"no {a.runs}/<set>__seed<k>.tsv yet")
         return
     print(f"ablation of the augmentation: {len(rows)} of {total} sets finished (CER %, 823 manuscript lines)")
-    print(f"{'set':22s}{'change':24s}{'seeds':>7s}{'CER':>7s}{'std':>6s}{'delta':>7s}{'WER':>7s}{'CER+diacr.':>11s}")
+    print(f"{'set':22s}{'change':24s}{'seeds':>7s}{'CER':>7s}{'std':>6s}{'delta':>7s}{'WER':>7s}{'SER':>7s}{'CER+diacr.':>11s}")
     for r in rows:
-        print(f"{r['set']:22s}{r['change']:24s}{r['seeds']:>7s}{r['cer']:>7s}{r['cer_std'] or '-':>6s}{r['delta'] or '-':>7s}{r['wer']:>7s}{r['cer_diacritics']:>11s}")
+        print(f"{r['set']:22s}{r['change']:24s}{r['seeds']:>7s}{r['cer']:>7s}{r['cer_std'] or '-':>6s}{r['delta'] or '-':>7s}{r['wer']:>7s}{r['ser']:>7s}{r['cer_diacritics']:>11s}")
     missing = [n for n in sets.series("all") if n not in {r['set'] for r in rows}]
     if missing:
         print(f"not finished: {', '.join(missing)}")

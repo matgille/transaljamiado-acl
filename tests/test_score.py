@@ -51,10 +51,21 @@ class ResultsTableTest(unittest.TestCase):
         return next(r for r in self.rows if r[:3] == [label, purged, diacritics])
 
     def test_headline_numbers(self):
-        self.assertEqual(self.row("Rulebase")[3], "0.0893")
-        self.assertEqual(self.row("ByT5 augmented")[3], "0.0657")
-        self.assertEqual(self.row("RNN dual: Arabic + rulebase")[3], "0.0523")
-        self.assertEqual(self.row("Claude Opus 5.5")[3], "0.0543")
+        self.assertEqual(self.row("Rulebase")[3], "0.0845")
+        self.assertEqual(self.row("ByT5 augmented")[3], "0.0609")
+        self.assertEqual(self.row("RNN dual: Arabic + rulebase")[3], "0.0473")
+        self.assertEqual(self.row("Claude Opus 5.5")[3], "0.0504")
+
+    def test_the_numbers_before_the_line_end_hyphens_were_left_out_are_still_reproducible(self):
+        """The paper-era scoring (hyphens at the end of a line counted): 8.93 for the rulebase, 6.57 for ByT5 augmented, 5.43 for Claude."""
+        from transaljam import metrics
+        pairs = read_tsv(paths.GROUND_TRUTH)
+        refs = [t for _, t in pairs]
+        systems = {s["id"]: s for s in score.read_systems()}
+        with metrics.line_end_hyphens_kept():
+            for system_id, expected in (("rulebase", "0.0893"), ("byt5_augmented", "0.0657"), ("claude_opus_5_5", "0.0543")):
+                hyps = score.system_hypotheses(systems[system_id], False, pairs)
+                self.assertEqual(f"{score.score(hyps, refs)['cer']:.4f}", expected, system_id)
 
     def test_diacritics_never_lower_the_cer(self):
         for r in self.rows:

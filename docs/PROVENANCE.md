@@ -35,7 +35,7 @@ by Claude (Anthropic) in an agentic coding session (Claude Code), from the autho
 * The scoring reproduces every number of the final tables.
 * Regenerating the hypotheses with the merged `seq2seq test` from the existing adapters gave identical files for ByT5 dual
   input (augmented) and mT5 (augmented). For ByT5 augmented, 5 of 823 lines differ (CER 6.52 % against 6.57 % shipped) and the
-  purged variant gives 7.24 % against 7.45 % shipped (201 lines differ; how the shipped purged file was produced could not be
+  purged variant gives 7.24 % against 7.45 % shipped (these two figures are in the scoring of the paper, before the line-end hyphens were left out) (201 lines differ; how the shipped purged file was produced could not be
   recovered exactly). The shipped hypotheses are the reference of the tables.
 * Smoke trainings of the merged CLIs (ByT5, dual mT5, byte RNN single and dual) run end to end and their models test.
 

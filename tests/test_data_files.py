@@ -75,3 +75,19 @@ class NoLeakTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GroundTruthOverrideTest(unittest.TestCase):
+    """TRANSALJAM_GROUND_TRUTH points every command to another test file (a corrected copy of the ground truth)."""
+
+    def run_paths(self, **env):
+        import os
+        import subprocess
+        import sys
+        out = subprocess.run([sys.executable, "-c", "from transaljam import paths; print(paths.GROUND_TRUTH)"], capture_output=True, text=True,
+                             env={**{k: v for k, v in os.environ.items() if k != "TRANSALJAM_GROUND_TRUTH"}, "PYTHONPATH": str(_path.SRC), **env})
+        return out.stdout.strip()
+
+    def test_default_and_override(self):
+        self.assertTrue(self.run_paths().endswith("data/ground_truth/ood_test.tsv"))
+        self.assertEqual(self.run_paths(TRANSALJAM_GROUND_TRUTH="/somewhere/corrected.tsv"), "/somewhere/corrected.tsv")

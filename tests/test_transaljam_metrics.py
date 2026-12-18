@@ -63,3 +63,26 @@ class ArabicPartsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LineEndHyphenTest(unittest.TestCase):
+    """The hyphens at the end of a line (a word broken over two lines) are not scored, in the reference or in the hypothesis."""
+
+    def test_a_missing_or_an_extra_line_end_hyphen_costs_nothing(self):
+        for hypothesis, reference in (("cuanto mas", "cuanto mas-"), ("cuanto mas-", "cuanto mas"), ("cuanto mas-", "cuanto mas-"),
+                                      ("cuanto mas -  ", "cuanto mas"), ("cuanto mas\u2010", "cuanto mas")):
+            self.assertEqual(metrics.masked_edits(hypothesis, reference)[0], 0, (hypothesis, reference))
+        self.assertEqual(metrics.masked_edits("cuanto mas", "cuanto mas-")[1], 9)         # the hyphen is not in the scored length
+
+    def test_a_hyphen_inside_the_line_is_still_scored(self):
+        self.assertEqual(metrics.masked_edits("cuan to mas", "cuan-to mas")[0], 1)
+        self.assertEqual(metrics.masked_edits("cuanto-mas", "cuanto mas")[0], 1)
+
+    def test_it_applies_to_word_and_space_errors_too(self):
+        report = metrics.detailed_report([("el libro", "el libro-"), ("de las", "de las-")])
+        self.assertEqual((report["cer"], report["wer"], report["ser"]), (0.0, 0.0, 0.0))
+
+    def test_the_earlier_scoring_is_available_and_resets(self):
+        with metrics.line_end_hyphens_kept():
+            self.assertEqual(metrics.masked_edits("cuanto mas", "cuanto mas-"), (1, 10))
+        self.assertEqual(metrics.masked_edits("cuanto mas", "cuanto mas-"), (0, 9))

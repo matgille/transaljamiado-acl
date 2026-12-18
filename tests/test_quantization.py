@@ -31,7 +31,7 @@ class QuantizationTableTest(unittest.TestCase):
                 self.assertLess(size, by[(model, "fp32")], f"{model} {precision}")
 
     def test_fp32_is_close_to_the_paper(self):
-        paper = {"byt5-augmented-dual": 0.0556, "rnn-augmented-dual": 0.0523}
+        paper = {"byt5-augmented-dual": 0.0507, "rnn-augmented-dual": 0.0473}
         for row in self.rows:
             if row["precision"] == "fp32" and row["model"] in paper:
                 self.assertAlmostEqual(float(row["cer"]), paper[row["model"]], delta=0.003, msg=row["model"])

@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(os.environ.get("TRANSALJAM_ROOT") or Path(__file__).resolve().parents[2])
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
-GROUND_TRUTH = DATA / "ground_truth" / "ood_test.tsv"      # 823 manuscript lines: the out-of-domain test set
+# 823 manuscript lines: the out-of-domain test set.  TRANSALJAM_GROUND_TRUTH points every command (test, score, variance ...) to another file, e.g. a corrected copy.
+GROUND_TRUTH = Path(os.environ.get("TRANSALJAM_GROUND_TRUTH") or DATA / "ground_truth" / "ood_test.tsv")
 DEV_MANUSCRIPT = DATA / "ground_truth" / "dev_manuscript.tsv"  # 39 manuscript lines: dev set, never trained on
 SYSTEMS = RESULTS / "systems.tsv"
 HYPOTHESES = RESULTS / "hypotheses"
