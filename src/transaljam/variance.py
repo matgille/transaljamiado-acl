@@ -25,24 +25,25 @@ def paper_seed(system_id):
     return 0 if system_id.startswith("rnn") else 42
 
 
-def collect(runs_dir):
-    """{system id: {seed: hypothesis file}} of the extra runs plus the paper's run."""
+def collect(runs_dir, with_paper_run=True):
+    """{system id: {seed: hypothesis file}} of the extra runs plus the paper's run (the shipped hypotheses of ``results/hypotheses``,
+    unless the directory has the file of that seed: the models tested again, with ``with_paper_run=False`` only the directory)."""
     found = {}
     for path in sorted(Path(runs_dir).glob("*__seed*.tsv")):
         match = re.fullmatch(r"(.+)__seed(\d+)\.tsv", path.name)
         if match:
             found.setdefault(match.group(1), {})[int(match.group(2))] = path
     systems = {s["id"]: s for s in read_systems()}
-    for system_id in found:
+    for system_id in found if with_paper_run else ():
         plain = systems[system_id]["plain"]
         found[system_id].setdefault(paper_seed(system_id), paths.HYPOTHESES / plain)
     return found, systems
 
 
-def summarise(runs_dir):
+def summarise(runs_dir, with_paper_run=True):
     pairs = read_tsv(paths.GROUND_TRUTH)
     refs = [t for _, t in pairs]
-    found, systems = collect(runs_dir)
+    found, systems = collect(runs_dir, with_paper_run)
     rows = []
     for system_id, seeds in found.items():
         cers, wers, sers, marked = [], [], [], []
@@ -67,8 +68,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs", required=True, help="directory of <system id>__seed<k>.tsv")
     ap.add_argument("--out", default=None, help="write the table (TSV)")
+    ap.add_argument("--runs-only", action="store_true",
+                    help="only the files of DIR: the paper's run is not taken from results/hypotheses (use it when DIR holds the models "
+                         "tested again on another ground truth, the paper's run included)")
     a = ap.parse_args(argv)
-    rows = summarise(a.runs)
+    rows = summarise(a.runs, not a.runs_only)
     if not rows:
         print(f"no {a.runs}/<system id>__seed<k>.tsv yet")
         return

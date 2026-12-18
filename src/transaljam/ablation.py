@@ -98,7 +98,7 @@ def main(argv=None) -> None:
     if not rows:
         print(f"no {a.runs}/<set>__seed<k>.tsv yet")
         return
-    print(f"ablation of the augmentation: {len(rows)} of {total} sets finished (CER %, 823 manuscript lines)")
+    print(f"ablation of the augmentation: {len(rows)} of {total} sets finished (error rates %, {len(read_tsv(paths.GROUND_TRUTH))} manuscript lines)")
     print(f"{'set':22s}{'change':24s}{'seeds':>7s}{'CER':>7s}{'std':>6s}{'delta':>7s}{'WER':>7s}{'SER':>7s}{'CER+diacr.':>11s}")
     for r in rows:
         print(f"{r['set']:22s}{r['change']:24s}{r['seeds']:>7s}{r['cer']:>7s}{r['cer_std'] or '-':>6s}{r['delta'] or '-':>7s}{r['wer']:>7s}{r['ser']:>7s}{r['cer_diacritics']:>11s}")

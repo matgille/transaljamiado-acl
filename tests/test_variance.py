@@ -38,6 +38,16 @@ class VarianceTest(unittest.TestCase):
         for column in ("cer_diac_mean", "cer_diac_std", "ser_mean", "ser_std"):
             self.assertIn(column, variance.COLUMNS)
 
+    def test_runs_only_never_takes_the_shipped_run(self):
+        """After a new ground truth the paper's run is the file of the directory too; the shipped hypotheses (the old test set) are not used."""
+        shutil.copy(paths.HYPOTHESES / "byt5_augmented.tsv", self.dir / "byt5_augmented__seed1.tsv")
+        found, _ = variance.collect(self.dir, with_paper_run=False)
+        self.assertEqual(sorted(found["byt5_augmented"]), [1])
+        (row,) = variance.summarise(self.dir, with_paper_run=False)
+        self.assertEqual((row["runs"], row["seeds"]), (1, "1"))
+        shutil.copy(paths.HYPOTHESES / "byt5_augmented.tsv", self.dir / "byt5_augmented__seed42.tsv")
+        self.assertEqual(sorted(variance.collect(self.dir, with_paper_run=False)[0]["byt5_augmented"]), [1, 42])
+
     def test_two_runs_give_no_std(self):
         # seed 42 is the paper's seed number for a system without extra runs of its own: the file given as seed 42 stands in for it
         shutil.copy(paths.HYPOTHESES / "claude_opus_5_5.tsv", self.dir / "claude_opus_5_5__seed42.tsv")
