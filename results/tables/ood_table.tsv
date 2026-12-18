@@ -15,7 +15,7 @@ RNN original data	False	False	0.1167	0.4952	0.2434	953	585
 RNN original data (avg last 5)	False	False	0.1167	0.4936	0.2411	921	603
 RNN original data, dual input	False	False	0.2359	0.5489	0.3601	1577	699
 Claude Opus 5.5	False	False	0.0478	0.1847	0.0467	97	198
-Mistral Large 3	False	False	0.3866	0.8635	0.4222	1605	1063
+Mistral Large 3	False	False	0.3835	0.8519	0.4112	1533	1066
 Qwen4 35B-A3B (local)	False	False	0.5074	0.8608	0.4644	1858	1077
 Rulebase	False	True	0.0905	0.8223	0.5369	3310	83
 ByT5 base	False	True	0.1387	0.5030	0.2517	955	636
@@ -33,7 +33,7 @@ RNN original data	False	True	0.1407	0.5003	0.2491	971	603
 RNN original data (avg last 5)	False	True	0.1407	0.4977	0.2434	928	610
 RNN original data, dual input	False	True	0.2474	0.5505	0.3630	1586	708
 Claude Opus 5.5	False	True	0.0620	0.2209	0.0445	90	191
-Mistral Large 3	False	True	0.4228	0.8823	0.4329	1639	1097
+Mistral Large 3	False	True	0.4157	0.8705	0.4226	1569	1102
 Qwen4 35B-A3B (local)	False	True	0.5399	0.8825	0.4761	1895	1114
 Rulebase	True	False	0.0914	0.8208	0.5381	3314	87
 ByT5 base	True	False	0.1218	0.4872	0.2473	989	574
