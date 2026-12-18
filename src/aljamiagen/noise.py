@@ -93,12 +93,14 @@ def change_segmentation(sentence, seed=None):
 	return modified_sentence
 
 
-def noisify(castillan_original:str, transliterate_fn, seed=None):
+def noisify(castillan_original:str, transliterate_fn, seed=None, glue=0.9, harakat=0.06, spacing=True):
 	"""
 	Bruite un texte castillan, en ajoutant de la segmentation
 	:param castillan_original: le texte castillan original
 	:param transliterate_fn: la fonction de translittération
 	:param seed: entier ou random.Random ; même seed, même bruit (l'état global de `random` n'est jamais touché)
+	:param glue: probabilité de coller chaque mot-outil (0.9 ; 0 = jamais) ; harakat: part des voyelles brèves supprimées (0.06) ;
+	    spacing: False = pas d'espaces ajoutés/retirés au hasard.  Les valeurs par défaut sont le bruit de l'article (ablation: augment.ablation).
 	:return: {"osp": latin, "abj": abjad bruité}, ou None si latin et abjad ne s'alignent pas mot à mot
 	"""
 
@@ -109,17 +111,17 @@ def noisify(castillan_original:str, transliterate_fn, seed=None):
 	converted_unnoised = transliterate_fn(castillan_original)
 
 	# On applique des règles de segmentation que l'on trouve dans l'abjad (simulation linguistique)
-	abjad_segmented = glue_spaces(castillan_original, converted_unnoised, seed=rng)
+	abjad_segmented = glue_spaces(castillan_original, converted_unnoised, proba=glue, seed=rng)
 
 	if abjad_segmented is None:
 		return
 
 	# Drop vocalisation (simulation HTR)
-	abjad_vocalisation_bruitee = supprimer_vocalises_aleatoire(abjad_segmented, 0.06, rng)
+	abjad_vocalisation_bruitee = supprimer_vocalises_aleatoire(abjad_segmented, harakat, rng)
 
 
 	# Espaces aléatoire (simulation HTR)
-	final_noise = change_segmentation(abjad_vocalisation_bruitee, rng)
+	final_noise = change_segmentation(abjad_vocalisation_bruitee, rng) if spacing else abjad_vocalisation_bruitee
 
 
 

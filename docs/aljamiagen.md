@@ -212,6 +212,48 @@ and abjad do not align word by word, which `generate.py` skips; over 20 seeds ×
 Not ported from the Transalja generator: its historical-spelling pre-processing (`ramistes`, numerals, graphies) and the open points of its README (silent final ه, ِيَّ, سّ,
 hyphenated line ends).
 
+## Ablation sets: the augmentation knob by knob (`python -m aljamiagen.augment.ablation`)
+
+For an ablation study (which part of the augmentation does the work?) every feature is a **knob** that can be on or off. `python -m aljamiagen.augment.ablation list`
+prints them; the knobs belong to the groups of the table below, and the groups are what the two series switch.
+
+| group | knobs | what it writes |
+|---|---|---|
+| `dental` | dental | ḏ ḍ ṭ (the scribe's ذ) |
+| `length` | length | ī ō ū |
+| `ayn` | ayn | ʿa |
+| `ha` | ha | ḥ ḫ |
+| `arabize` | arabize | ṣ ṯ ẓ |
+| `qaf` | qaf | q, qü |
+| `copula` | copula | the copula e written y |
+| `passages` | allah, muhammad, prophets, terms, formulas | Arabic passages between `*...*`: dios→Allah, Mahoma→Muḥammad, eulogies, an isolated term, an opening formula |
+| `bare` | bare | 10 % of the excerpts write their passages without vowels |
+| `glue`, `harakat`, `spacing` | the same | the noise of `noisify`: glued function words (90 %), 6 % of the vowel marks dropped, random spaces (4 % added, 7 % removed) |
+
+* **`add`**: the cumulative series. `add-00-baseline` is the plain pipeline (with the noise), then one group more at each step, in the order of their frequency in the
+  ground truth (ḏ ḍ ṭ 591, ī ō ū 184, ʿ 158, ḥ ḫ 110, ṣ ṯ ẓ 84; the passages are 38 % of its characters), up to `add-09-bare` = the whole augmentation.
+* **`drop`**: leave one out. The whole augmentation with one group switched off: `drop-dental` ... `drop-bare`, and `drop-glue`, `drop-harakat`, `drop-spacing` for the noise.
+
+```bash
+python3 -m aljamiagen.augment.ablation build --source data/synthetic --out data/ablation --series all --jobs 8     # 22 sets, ~5 minutes
+python3 -m aljamiagen.augment.ablation build --source data/synthetic --out data/ablation --name mine --on dental,length,allah,glue
+python3 -m aljamiagen.augment.ablation stats data/ablation --out results/tables/ablation_sets.tsv                  # letters per set
+```
+
+Each set is a folder `data/ablation/<name>/{train,dev,test}.tsv` (the format of `data/augmented`, so `--train data/ablation/add-03-ayn/train.tsv --dev .../dev.tsv`
+trains any model on it) with a `manifest.json` (knobs, seed, counts). `data/ablation/` is **not tracked** (about 25 MB a set); the command rebuilds it identically
+from the shipped data, and `results/tables/ablation_sets.tsv` records the letters of every set.
+
+How the sets are made:
+* The **source** is the Latin of `data/synthetic` (the sentences before any noise: 99,000 / 1,000 / 1,000), not the TEI edition, which is not shipped. The
+  full set is therefore *not* the shipped `data/augmented` (another draw, other lines dropped) but is built by the same code with the same rates; **compare the
+  ablation rows to `add-09-bare`, not to the paper's augmented row**.
+* Switching a knob off sets its rates to 0 and the draws are still made, and every line has **its own random streams** (passages, letters, arabisation, noise; derived
+  from the seed, the split and the line number). So two sets that differ by a knob of the letters, of the arabisation or of the noise differ *only* by it, line by
+  line (same scribe, same draws; tested). The passages change the text before the letters are drawn: with and without them the sets are alike in distribution,
+  not line by line.
+* The train, dev and test splits use three seeds (`--seed`, +1, +2); the default `--seed 1` is the one of the shipped table.
+
 ## Known limits
 
 - **Dev data is tiny** (one manuscript, 39 lines, about 2,400 characters), so differences below

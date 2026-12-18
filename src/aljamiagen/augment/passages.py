@@ -21,6 +21,7 @@ HARAKAT = re.compile("[ً-ْ]")          # fatha ... sukun, shadda, tanwin (the 
 RATES = {
     "opening_formula": 0.05,        # basmala, taṣliya ... at the start of the excerpt
     "dios_to_allah": 0.30,          # dios -> Allah
+    "muhammad": 1.0,                # Mahoma, Mahomat -> Muḥammad (always; below 1 only for the ablation)
     "eulogy_after_allah": 0.50,
     "eulogy_after_muhammad": 0.80,  # Mahoma, Mahomat -> Muḥammad is always done
     "eulogy_after_prophet": 0.15,
@@ -79,6 +80,8 @@ def insert_passages(text: str, rng: random.Random, bare_prob: float = 0.1) -> tu
         return " ".join(out)
 
     def mahoma(match):
+        if RATES["muhammad"] < 1 and rng.random() >= RATES["muhammad"]:     # no draw at the default rate: same streams as before
+            return match.group(0)
         out = [marker(pick(muhammad, rng, bare), "muhammad")]
         if rng.random() < RATES["eulogy_after_muhammad"]:
             out.append(marker(pick(eulogies("muhammad"), rng, bare), "eulogy"))

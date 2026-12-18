@@ -15,3 +15,5 @@ checkpoint-*/
 # cluster job scripts (site-specific accounts and paths) and their logs
 variance_h100.sbatch
 log/
+data/ablation/
+ablation_rnn_h100.sbatch
